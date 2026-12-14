@@ -360,7 +360,8 @@ footer{font-style:normal;font-size:11px}
 footer .sig{font-size:46px}
 
 /* La page des prénoms tient en entier sur un écran de téléphone : tailles calées sur la hauteur visible */
-:root{--vh:1vh}@supports(height:1svh){:root{--vh:1svh}}
+:root{--vh:1vh;--cw:min(100vw,520px)}@supports(height:1svh){:root{--vh:1svh}}
+main{max-width:520px}
 .arch{margin-top:14px;min-height:calc(var(--vh)*100 - 28px);display:flex}
 .arch .in{flex:1;gap:0;justify-content:space-between;padding:0 16px calc(var(--vh)*2)}
 #fili2{height:calc(var(--vh)*30)}
@@ -368,8 +369,8 @@ footer .sig{font-size:46px}
 .medal svg{width:calc(var(--vh)*7.6);height:calc(var(--vh)*4)}
 .arch .eyebrow{font-size:clamp(9.5px,calc(var(--vh)*1.6),12px);margin-top:calc(var(--vh)*1.2)}
 .hosts{font-size:clamp(9.5px,calc(var(--vh)*1.6),12.5px);line-height:1.7}
-.title{font-size:min(14vw,calc(var(--vh)*7.6));line-height:1.15}
-.name{font-size:min(19vw,calc(var(--vh)*9.6));line-height:1.08;min-height:1.08em}
+.title{font-size:min(calc(var(--cw)*.14),calc(var(--vh)*7.6));line-height:1.15}
+.name{font-size:min(calc(var(--cw)*.19),calc(var(--vh)*9.6));line-height:1.08;min-height:1.08em}
 .amp{font-size:calc(var(--vh)*4.6);line-height:.7;margin:calc(var(--vh)*-.6) 0}
 .scrollhint{margin-top:0}.scrollhint .eyebrow{display:none}
 </style>
