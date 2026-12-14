@@ -476,29 +476,30 @@ acts.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if
 /* ---- enveloppe au nom de chaque famille : un lien par famille, terminé par #clé ---- */
 var FAM={
  'fazul':['Mr & Mme Abdool Rashid Fazul',2],
- 'nasseerah':['Mme Nasseerah Fazul',1],
+ 'nassirah':['Mme Nassirah Fazul',1],
  'fazila':['Mme Fazila Nuthoo',1],
- 'ashim':['Mr & Mme Ashim Nuthoo',2],
- 'sadjeda':['Mme Sadjeda Hobass',1],
+ 'haashim':['Mr & Mme Haashim Nuthoo',2],
+ 'shajedah':['Mme Shajedah Hobass',1],
  'mehaad':['Mr & Mme Mehaad Baichoo',2],
- 'raamiz':['Mr Raamiz Alladut',1],
+ 'raamiz':['Mr Raamiz Alladutt',1],
  'shakeel':['Mr Shakeel Hobass & Famille',2],
  'ruhomaully':['Mr & Mme Suhayl Ruhomaully',2],
  'yadally':['Mme Hayat Yadally & Famille',2],
- 'bedah':['Mme Bedah Noorah',1],
+ 'abeda':['Mme Abeda Noorah',1],
  'azim':['Mr & Mme Azim Noorah',2],
  'wassim':['Mr & Mme Wassim Noorah',2],
  'waffiq':['Mr & Mme Waffiq Noorah',2],
  'toorab':['Mr & Mme Noorani Toorab & Famille',3],
  'auckbarallee':['Mr & Mme Yassin Auckbarallee & Famille',3],
  'aqeel':['Aqeel & Shaistah',2],
- 'bassaone':['Mr & Mme Sulliman Bassaone & Famille',4],
- 'badoorkhan':['Mr & Mme Yassin Badoorkhan & Famille',4],
+ 'bassawon':['Mr & Mme Suleiman Bassawon & Famille',4],
+ 'badourkhan':['Mr & Mme Yasine Badourkhan & Famille',4],
  'cassim':['Mr & Mme Goolam Cassim & Famille',3],
- 'nadim':['Mr & Mme Nadim Cassim & Famille',4],
+ 'nadeem':['Mr & Mme Nadeem Cassim & Famille',4],
  'reaz':['Mr & Mme Reaz',2],
  'frere':['Le frère de Shaistah & son épouse',2]
 };
+var ALIAS={"bassaone": "bassawon", "badoorkhan": "badourkhan", "nasseerah": "nassirah", "ashim": "haashim", "sadjeda": "shajedah", "bedah": "abeda", "nadim": "nadeem"};Object.keys(ALIAS).forEach(function(k){FAM[k]=FAM[ALIAS[k]]});
 var was=[].slice.call(d.querySelectorAll('a.wa')),base=was.map(function(a){return a.getAttribute('href').split('?')[0]});
 var nb=2,nbEl=d.getElementById('nb'),no=d.getElementById('no'),noBase=no.getAttribute('href'),famName='';
 function links(){nbEl.textContent=nb;d.getElementById('nbw').textContent=nb>1?'personnes':'personne';
