@@ -475,12 +475,17 @@ acts.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if
 
 /* ---- enveloppe au nom de chaque famille : un lien par famille, terminé par #clé ---- */
 var FAM={
- 'fazul':['Mr & Mme Abdool Rashid Fazul',2],
- 'nuthoo':['Mme Fazila Nuthoo & Famille',3],
- 'hobass':['Mme Sadjeda Hobass & Famille',6],
+ 'fazul':['Mr & Mme Abdool Rashid Fazul & Famille',3],
+ 'fazila':['Mme Fazila Nuthoo',1],
+ 'ashim':['Mr & Mme Ashim Nuthoo',2],
+ 'sadjeda':['Mme Sadjeda Hobass',1],
+ 'mehaad':['Mr & Mme Mehaad Baichoo',2],
+ 'raamiz':['Mr Raamiz Alladut',1],
+ 'shakeel':['Mr Shakeel Hobass & Famille',2],
  'ruhomaully':['Mr & Mme Suhayl Ruhomaully',2],
  'yadally':['Mme Hayat Yadally & Famille',2],
- 'noorah':['Mr & Mme Azim Noorah & Famille',3],
+ 'bedah':['Mme Bedah Noorah',1],
+ 'azim':['Mr & Mme Azim Noorah',2],
  'wassim':['Mr & Mme Wassim Noorah',2],
  'waffiq':['Mr & Mme Waffiq Noorah',2],
  'toorab':['Mr & Mme Noorani Toorab & Famille',3],
@@ -490,7 +495,8 @@ var FAM={
  'badoorkhan':['Mr & Mme Yassin Badoorkhan & Famille',4],
  'cassim':['Mr & Mme Goolam Cassim & Famille',3],
  'nadim':['Mr & Mme Nadim Cassim & Famille',4],
- 'reaz':['Mr & Mme Reaz & Famille',4]
+ 'reaz':['Mr & Mme Reaz',2],
+ 'frere':['Le frère de Shaistah & son épouse',2]
 };
 var was=[].slice.call(d.querySelectorAll('a.wa')),base=was.map(function(a){return a.getAttribute('href').split('?')[0]});
 var nb=2,nbEl=d.getElementById('nb'),no=d.getElementById('no'),noBase=no.getAttribute('href'),famName='';
