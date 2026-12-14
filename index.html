@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Mascarade</title>
+<!-- version 5 -->
 <meta name="claude:search" content="Carte d'invitation interactive pour un dîner mascarade en noir et or. On touche un sceau doré pour l'ouvrir, on tire un pompon pour révéler la date, on fait défiler le programme de la soirée et on confirme sa présence par WhatsApp. Faire-part numérique animé, invitation de mariage à ouvrir sur téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -360,8 +361,8 @@ footer{font-style:normal;font-size:11px}
 footer .sig{font-size:46px}
 
 /* La page des prénoms tient en entier sur un écran de téléphone : tailles calées sur la hauteur visible */
-:root{--vh:1vh;--cw:min(100vw,520px)}@supports(height:1svh){:root{--vh:1svh}}
-main{max-width:520px}
+:root{--vh:1vh;--cw:min(100vw,max(520px,58vh))}@supports(height:1svh){:root{--vh:1svh;--cw:min(100vw,max(520px,58svh))}}
+main{max-width:var(--cw)}
 .arch{margin-top:14px;min-height:calc(var(--vh)*100 - 28px);display:flex}
 .arch .in{flex:1;gap:0;justify-content:space-between;padding:0 16px calc(var(--vh)*2)}
 #fili2{height:calc(var(--vh)*30)}
