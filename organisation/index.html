@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tableau de bord La Mascarade</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mascarade">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e0d10" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<meta name="claude:search" content="Tableau de bord pour organiser un dîner de famille : compte à rebours, invitations à envoyer par WhatsApp et réponses de chaque famille, budget prévu et dépensé, liste des tâches semaine par semaine. On coche, on saisit les montants et tout est gardé entre les visites. Suivi d'événement, liste d'invités, RSVP, budget, rétroplanning.">
+<style>
+/* Outil de pilotage : résumé en haut, quatre onglets, une colonne de cartes. */
+:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#1d1a16;--mute:#6f675c;--line:#e0d8ca;--gold:#9a7424;--ok:#1f7a4d;--no:#a33a2c;--wait:#8a6d1c;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d10;--card:#19171c;--ink:#efe6d2;--mute:#a79d8a;--line:#35303a;--gold:#d4ae5c;--ok:#5fc48f;--no:#ef8a7b;--wait:#e0bf66;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0d10;--card:#19171c;--ink:#efe6d2;--mute:#a79d8a;--line:#35303a;--gold:#d4ae5c;--ok:#5fc48f;--no:#ef8a7b;--wait:#e0bf66;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
+main{max-width:680px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 70px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:25px;margin:0;text-wrap:balance}h2{font-size:18px;margin:0}p{margin:0}.sub,.note{color:var(--mute)}.note{font-size:13px}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3;scrollbar-width:none}
+.tabs button{white-space:nowrap;border-radius:20px;padding:8px 14px}.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+</style>
+<header>
+  <h1>Tableau de bord La Mascarade</h1>
+  <p class="sub">Mercredi 6 janvier 2027 · accueil à 18 h · Beau Bassin</p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Parties du tableau de bord">
+  <button type="button" role="tab" data-t="vue" aria-selected="true">Vue d’ensemble</button>
+  <button type="button" role="tab" data-t="inv" aria-selected="false">Invités</button>
+  <button type="button" role="tab" data-t="bud" aria-selected="false">Budget</button>
+  <button type="button" role="tab" data-t="tac" aria-selected="false">Tâches</button>
+</nav>
+<p class="note" id="state">Chargement des données enregistrées…</p>
+
+<!-- Vue d'ensemble -->
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--gold);width:0}
+.bar.over i{background:var(--no)}
+.next{display:flex;flex-direction:column;gap:8px}.next li{margin-left:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section id="p-vue" class="panel" style="display:flex;flex-direction:column;gap:14px">
+  <div class="tiles">
+    <div class="card tile"><b id="oDays">–</b><span>jours avant la soirée</span></div>
+    <div class="card tile"><b id="oPers">0</b><span id="oPersL">personnes confirmées sur 49 attendues</span><div class="bar"><i id="oPersB"></i></div></div>
+    <div class="card tile"><b id="oSent">0/23</b><span>invitations envoyées</span><div class="bar"><i id="oSentB"></i></div></div>
+    <div class="card tile"><b id="oRep">0/23</b><span>familles ont répondu</span><div class="bar"><i id="oRepB"></i></div></div>
+    <div class="card tile"><b id="oBud">0 Rs</b><span id="oBudL">dépensés sur 35 000 Rs</span><div class="bar" id="oBudBar"><i id="oBudB"></i></div></div>
+    <div class="card tile"><b id="oTask">0/30</b><span>tâches faites</span><div class="bar"><i id="oTaskB"></i></div></div>
+  </div>
+  <div class="card next"><h2>À faire en premier</h2><ol id="oNext" style="margin:0;padding:0"></ol></div>
+  <div class="card next"><h2>Liens</h2><div class="links">
+    <a class="btn" href="https://mascarade.adam.com.mu/">Ouvrir la carte</a>
+    <a class="btn" href="https://claude.ai/artifact/1LcnhGQ7pZTutVRmuUwQ4i">Liste des 53 invités</a>
+    <a class="btn" href="https://claude.ai/artifact/LVpE1bWkBBCMVFrr3ztdnv">Plan d’organisation</a></div></div>
+</section>
+
+<!-- Invités -->
+<style>
+textarea{font:inherit;width:100%;min-height:76px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;resize:vertical}
+.paste{display:flex;flex-direction:column;gap:10px}.paste label{font-weight:600}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{border-left:5px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row[data-s="envoyee"]{border-left-color:var(--wait)}.row[data-s="confirmee"]{border-left-color:var(--ok)}.row[data-s="declinee"]{border-left-color:var(--no)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:600}.exp{font-size:13px;color:var(--mute)}
+.pill{font-size:12.5px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap;border:1px solid currentColor;color:var(--mute)}
+.row[data-s="envoyee"] .pill{color:var(--wait)}.row[data-s="confirmee"] .pill{color:var(--ok)}.row[data-s="declinee"] .pill{color:var(--no)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acts .btn,.acts button{padding:8px 12px;font-size:14.5px}
+.step{display:inline-flex;align-items:center;gap:6px}.step button{width:36px;height:36px;padding:0;font-size:18px}
+.step b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.ghost{border-color:transparent;background:transparent;color:var(--mute);text-decoration:underline}
+</style>
+<section id="p-inv" class="panel" hidden style="display:flex;flex-direction:column;gap:14px">
+  <div class="card paste">
+    <label for="reply">Coller une réponse reçue sur WhatsApp</label>
+    <textarea id="reply" placeholder="Assalamou Alaikoum, Nous confirmons notre présence… Nous serons 4 pers. Mr &amp; Mme …"></textarea>
+    <div><button type="button" class="primary" id="saveReply">Enregistrer la réponse</button></div>
+    <p id="pasteMsg" class="note" role="status">Le nom de la famille et le nombre de personnes sont lus dans le message.</p>
+  </div>
+  <div class="list" id="list" aria-label="Familles invitées"></div>
+</section>
+
+<!-- Budget -->
+<style>
+.brow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}.brow .lab{font-weight:600}.brow .pl{font-size:13px;color:var(--mute)}
+.brow input{font:inherit;width:118px;text-align:right;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;font-variant-numeric:tabular-nums}
+.btot{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-variant-numeric:tabular-nums}.btot b{text-align:right}
+</style>
+<section id="p-bud" class="panel" hidden style="display:flex;flex-direction:column;gap:14px">
+  <div class="card btot">
+    <span>Budget total</span><b>35 000 Rs</b>
+    <span>Dépensé ou engagé</span><b id="bSpent">0 Rs</b>
+    <span id="bLeftL">Reste</span><b id="bLeft">35 000 Rs</b>
+  </div>
+  <p class="note">Saisissez le montant réel de chaque poste dès qu’il est connu. Les montants prévus sont des estimations, sauf le riz kima (300 Rs par personne).</p>
+  <div class="card" id="blist"></div>
+</section>
+
+<!-- Tâches -->
+<style>
+.wk{display:flex;flex-direction:column;gap:2px}.wk h2{margin-bottom:6px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task:last-child{border-bottom:0}.task input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.task.done span{color:var(--mute);text-decoration:line-through}
+</style>
+<section id="p-tac" class="panel" hidden style="display:flex;flex-direction:column;gap:14px"></section>
+
+</main>
+<script>
+(function(){
+var d=document,BASE='https://mascarade.adam.com.mu/?i=2#',BUDGET=35000,DAY=Date.UTC(2027,0,6,14,0,0);
+var FAM=[['fazul','Mr & Mme Abdool Rashid Fazul',2],['nasseerah','Mme Nasseerah Fazul',1],['fazila','Mme Fazila Nuthoo',1],['ashim','Mr & Mme Ashim Nuthoo',2],['sadjeda','Mme Sadjeda Hobass',1],['mehaad','Mr & Mme Mehaad Baichoo',2],['raamiz','Mr Raamiz Alladut',1],['shakeel','Mr Shakeel Hobass & Famille',2],['ruhomaully','Mr & Mme Suhayl Ruhomaully',2],['yadally','Mme Hayat Yadally & Famille',2],['bedah','Mme Bedah Noorah',1],['azim','Mr & Mme Azim Noorah',2],['wassim','Mr & Mme Wassim Noorah',2],['waffiq','Mr & Mme Waffiq Noorah',2],['toorab','Mr & Mme Noorani Toorab & Famille',3],['auckbarallee','Mr & Mme Yassin Auckbarallee & Famille',3],['aqeel','Aqeel & Shaistah',2],['bassaone','Mr & Mme Sulliman Bassaone & Famille',4],['badoorkhan','Mr & Mme Yassin Badoorkhan & Famille',4],['cassim','Mr & Mme Goolam Cassim & Famille',3],['nadim','Mr & Mme Nadim Cassim & Famille',4],['reaz','Mr & Mme Reaz',2],['frere','Le frère de Shaistah & son épouse',2]];
+var POSTES=[['rizkima','Riz kima de Zohra',15900],['piecemontee','Pièce montée de Shariza',4000],['entrees','Cocktail : bouchées maison, poulet, sauces',3500],['tente','Tente 12 × 3,5 m et 3 plywood',3500],
+['kits','Kits invités et masques',2500],['boissons','Boissons du bar',2000],['aides','Deux aides',2000],['deco','Nappes, déco, jetable doré',1400],['trophees','Trophées ou diplômes',500]];
+var TACHES=[['Du 14 au 20 décembre',[['t01','Réserver la tente de 12 × 3,5 m et 3 plywood'],['t02','Demander à Shariza le prix de la pièce montée'],['t03','Confirmer avec Zohra le prix, les portions et l’heure de livraison'],['t04','Envoyer les 23 invitations par WhatsApp'],['t05','Corriger les noms des familles sur la carte'],['t06','Répartir les douceurs du thé entre les familles'],['t07','Commander les 53 masques'],['t08','Photographier l’angle où la tente rejoint la bâche']]],
+['Du 21 au 27 décembre',[['t09','Acheter sachets, étiquettes et douceurs des kits'],['t10','Rédiger les mots personnalisés et les cartes conseil'],['t11','Choisir un titre de trophée par famille'],['t12','Écrire la liste des gages, aînés et jeunes'],['t13','Engager les deux aides et fixer leur tarif'],['t14','Trouver un micro pour Zafir'],['t15','Le 26 : relancer les familles sans réponse']]],
+['Du 28 décembre au 3 janvier',[['t16','Préparer et congeler les samoussas'],['t17','Préparer et congeler les steaks des mini burgers'],['t18','Imprimer étiquettes, mots, diplômes et plan de table'],['t19','Assembler les 53 kits'],['t20','Acheter boissons, nappes et jetable doré'],['t21','Donner son fil conducteur à Zafir'],['t22','Reconfirmer tente, Zohra, Shariza et les aides']]],
+['Lundi 4 et mardi 5 janvier',[['t23','Faire monter la tente'],['t24','Installer la table en L et les nappes'],['t25','Tester le micro et la musique'],['t26','Acheter le poulet, les pains et la glace']]],
+['Mercredi 6 janvier, le jour J',[['t27','Matin : décor de table, kits à chaque place, bar monté'],['t28','14 h : cuisson des samoussas et des mini burgers'],['t29','16 h : arrivée des deux aides, de Shamimah et de Hanna'],['t30','17 h : livraison du riz kima et de la pièce montée']]]];
+var LAB={'a-envoyer':'À envoyer','envoyee':'Envoyée, en attente','confirmee':'Confirmée','declinee':'Ne vient pas'};
+var S={},R={},T={},rows={},binp={},tbox={},db=null,local=false,expected=0,ntask=0;
+FAM.forEach(function(f){S[f[0]]={status:'a-envoyer',nb:f[2]};expected+=f[2]});
+POSTES.forEach(function(p){R[p[0]]=null});
+function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function rs(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Rs'}
+function $(i){return d.getElementById(i)}
+function pct(i,v){$(i).style.width=Math.max(0,Math.min(100,v*100))+'%'}
+
+/* enregistrement */
+function save(coll,id,obj){obj.maj=new Date().toISOString();
+  if(db){db.doc(coll+'/'+id).set(obj).catch(function(){$('state').textContent='Cette modification n’a pas pu être enregistrée. Réessayez dans un instant.'})}
+  else if(local){try{localStorage.setItem('mascarade-bord',JSON.stringify({S:S,R:R,T:T}))}catch(e){}}}
+
+/* onglets */
+[].forEach.call(d.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){
+  [].forEach.call(d.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',x===b)});
+  [].forEach.call(d.querySelectorAll('.panel'),function(p){p.hidden=p.id!=='p-'+b.dataset.t});scrollTo(0,0)})});
+
+/* invités */
+function msg(f){return 'Assalamou Alaikoum,\n\n'+f[1]+', vous êtes invités à La Mascarade, un dîner masqué en l’honneur d’Aqeel & Shaistah, le mercredi 6 janvier 2027.\n\nVotre invitation personnelle :\n'+BASE+f[0]+'\n\nMushiirah & Abdoullah'}
+function setS(k,st,nb){S[k].status=st;if(nb!=null)S[k].nb=nb;paintS(k);totals();save('suivi',k,{status:S[k].status,nb:S[k].nb})}
+function paintS(k){var r=rows[k],s=S[k];r.row.dataset.s=s.status;r.pill.textContent=s.status==='confirmee'?'Confirmée · '+s.nb+' pers.':LAB[s.status];r.nb.textContent=s.nb}
+FAM.forEach(function(f){var k=f[0],row=el('article','card row'),top=el('div','top'),left=el('div'),pill=el('span','pill');
+  left.appendChild(el('div','nm',f[1]));left.appendChild(el('div','exp',f[2]+' personnes attendues'));top.appendChild(left);top.appendChild(pill);row.appendChild(top);
+  var a1=el('div','acts'),send=el('a','btn primary','Envoyer par WhatsApp');send.href='https://wa.me/?text='+encodeURIComponent(msg(f));
+  send.addEventListener('click',function(){if(S[k].status==='a-envoyer')setS(k,'envoyee')});
+  var copy=el('button',null,'Copier le lien');copy.type='button';
+  copy.addEventListener('click',function(){var done=function(t){copy.textContent=t;setTimeout(function(){copy.textContent='Copier le lien'},1800)};
+    try{navigator.clipboard.writeText(BASE+k).then(function(){done('Lien copié')},function(){done('Copie refusée')})}catch(e){done('Copie refusée')}});
+  a1.appendChild(send);a1.appendChild(copy);row.appendChild(a1);
+  var a2=el('div','acts'),st=el('span','step'),minus=el('button',null,'−'),nb=el('b',null,String(f[2])),plus=el('button',null,'+');
+  minus.type=plus.type='button';minus.setAttribute('aria-label','Une personne de moins');plus.setAttribute('aria-label','Une personne de plus');
+  minus.addEventListener('click',function(){if(S[k].nb>1){S[k].nb--;paintS(k);totals();if(S[k].status==='confirmee')save('suivi',k,{status:S[k].status,nb:S[k].nb})}});
+  plus.addEventListener('click',function(){if(S[k].nb<15){S[k].nb++;paintS(k);totals();if(S[k].status==='confirmee')save('suivi',k,{status:S[k].status,nb:S[k].nb})}});
+  st.appendChild(minus);st.appendChild(nb);st.appendChild(plus);
+  var ok=el('button',null,'A confirmé'),no=el('button',null,'Ne vient pas'),rz=el('button','ghost','Remettre à zéro');ok.type=no.type=rz.type='button';
+  ok.addEventListener('click',function(){setS(k,'confirmee')});no.addEventListener('click',function(){setS(k,'declinee')});rz.addEventListener('click',function(){setS(k,'a-envoyer',f[2])});
+  a2.appendChild(st);a2.appendChild(ok);a2.appendChild(no);a2.appendChild(rz);row.appendChild(a2);
+  $('list').appendChild(row);rows[k]={row:row,pill:pill,nb:nb};paintS(k)});
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,' ').replace(/\s+/g,' ')}
+$('saveReply').addEventListener('click',function(){var out=$('pasteMsg'),t=norm($('reply').value),hit=null,best=0;
+  if(!t.trim()){out.textContent='Collez d’abord le message reçu.';return}
+  FAM.forEach(function(f){var n=norm(f[1]);if(t.indexOf(n)>=0&&n.length>best){hit=f;best=n.length}});
+  if(!hit){out.textContent='Je n’ai pas reconnu la famille dans ce message. Utilisez les boutons de sa ligne, plus bas.';return}
+  var m=t.match(/serons\s+(\d{1,2})/),dec=/ne pourrons/.test(t);
+  if(dec){setS(hit[0],'declinee');out.textContent=hit[1]+' : noté « ne vient pas ».'}
+  else if(m){setS(hit[0],'confirmee',parseInt(m[1],10));out.textContent=hit[1]+' : confirmée pour '+m[1]+' personne'+(m[1]>1?'s':'')+'.'}
+  else{out.textContent='Famille reconnue ('+hit[1]+'), mais pas le nombre de personnes. Réglez-le sur sa ligne.';return}
+  $('reply').value=''});
+
+/* budget */
+POSTES.forEach(function(p){var r=el('div','brow'),lab=el('label','lab',p[1]),inp=el('input');inp.type='number';inp.inputMode='numeric';inp.min='0';inp.step='50';inp.id='b-'+p[0];inp.placeholder='Réel';lab.htmlFor=inp.id;
+  inp.setAttribute('aria-label','Montant réel pour '+p[1]);
+  inp.addEventListener('change',function(){var v=inp.value===''?null:Math.max(0,Number(inp.value)||0);R[p[0]]=v;totals();save('budget',p[0],{reel:v})});
+  r.appendChild(lab);r.appendChild(inp);r.appendChild(el('span','pl','Prévu : '+rs(p[2])));r.appendChild(el('span'));$('blist').appendChild(r);binp[p[0]]=inp});
+
+/* tâches */
+TACHES.forEach(function(w){var c=el('div','card wk');c.appendChild(el('h2',null,w[0]));
+  w[1].forEach(function(t){ntask++;T[t[0]]=false;var l=el('label','task'),cb=el('input');cb.type='checkbox';cb.id=t[0];
+    cb.addEventListener('change',function(){T[t[0]]=cb.checked;l.classList.toggle('done',cb.checked);totals();save('taches',t[0],{fait:cb.checked})});
+    l.appendChild(cb);l.appendChild(el('span',null,t[1]));c.appendChild(l);tbox[t[0]]={cb:cb,l:l}});
+  $('p-tac').appendChild(c)});
+
+/* totaux et vue d'ensemble */
+function totals(){var sent=0,rep=0,pers=0,spent=0,done=0,n=FAM.length;
+  FAM.forEach(function(f){var s=S[f[0]];if(s.status!=='a-envoyer')sent++;if(s.status==='confirmee'){rep++;pers+=s.nb}if(s.status==='declinee')rep++});
+  POSTES.forEach(function(p){if(typeof R[p[0]]==='number')spent+=R[p[0]]});
+  Object.keys(T).forEach(function(k){if(T[k])done++});
+  $('oSent').textContent=sent+'/'+n;pct('oSentB',sent/n);$('oRep').textContent=rep+'/'+n;pct('oRepB',rep/n);
+  $('oPers').textContent=pers;$('oPersL').textContent='personnes confirmées sur '+expected+' attendues';pct('oPersB',pers/expected);
+  $('oBud').textContent=rs(spent);pct('oBudB',spent/BUDGET);$('oBudBar').classList.toggle('over',spent>BUDGET);
+  $('oTask').textContent=done+'/'+ntask;pct('oTaskB',done/ntask);
+  $('bSpent').textContent=rs(spent);$('bLeft').textContent=rs(Math.abs(BUDGET-spent));$('bLeftL').textContent=spent>BUDGET?'Dépassement':'Reste';
+  var nx=$('oNext');nx.textContent='';var c=0;TACHES.forEach(function(w){w[1].forEach(function(t){if(!T[t[0]]&&c<4){nx.appendChild(el('li',null,t[1]));c++}})});
+  if(!c)nx.appendChild(el('li',null,'Tout est fait.'))}
+function days(){var n=Math.ceil((DAY-Date.now())/864e5);$('oDays').textContent=n>0?n:(n===0?'Jour J':'Passé')}
+days();setInterval(days,6e5);totals();
+
+/* données gardées entre les visites */
+var stateEl=$('state'),timer=setTimeout(function(){stateEl.textContent='Les données enregistrées ne répondent pas encore. L’affichage peut être incomplet.'},10000),got=0;
+function applyS(k,v){if(!S[k]||!v)return;if(LAB[v.status])S[k].status=v.status;if(typeof v.nb==='number'&&v.nb>0&&v.nb<=15)S[k].nb=v.nb;paintS(k)}
+function applyR(k,v){if(!(k in R)||!v)return;R[k]=typeof v.reel==='number'?v.reel:null;if(d.activeElement!==binp[k])binp[k].value=R[k]==null?'':R[k]}
+function applyT(k,v){if(!(k in T)||!v)return;T[k]=!!v.fait;tbox[k].cb.checked=T[k];tbox[k].l.classList.toggle('done',T[k])}
+function useLocal(){local=true;clearTimeout(timer);try{var o=JSON.parse(localStorage.getItem('mascarade-bord')||'{}');
+  Object.keys(o.S||{}).forEach(function(k){applyS(k,o.S[k])});Object.keys(o.R||{}).forEach(function(k){applyR(k,{reel:o.R[k]})});Object.keys(o.T||{}).forEach(function(k){applyT(k,{fait:o.T[k]})})}catch(e){}
+  totals();stateEl.textContent='Données gardées sur cet appareil seulement.'}
+function sub(coll,fn){db.collection(coll).onSnapshot(function(snap){snap.docs.forEach(function(doc){fn(doc.id,doc.data())});totals();
+  if(!snap.metadata.fromCache&&++got>=3){clearTimeout(timer);stateEl.textContent='Tout est enregistré et se retrouve sur vos appareils.'}},
+  function(){clearTimeout(timer);stateEl.textContent='Les données enregistrées sont indisponibles pour le moment.'})}
+if(window.claude&&claude.use){claude.use('db').then(function(x){if(!x){useLocal();return}db=x;sub('suivi',applyS);sub('budget',applyR);sub('taches',applyT)},useLocal)}else useLocal();
+})();
+</script>
+</body>
+</html>
