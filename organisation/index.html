@@ -44,7 +44,8 @@ button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visib
 </header>
 <nav class="tabs" role="tablist" aria-label="Parties du tableau de bord">
   <button type="button" role="tab" data-t="vue" aria-selected="true">Vue d’ensemble</button>
-  <button type="button" role="tab" data-t="inv" aria-selected="false">Invités</button>
+  <button type="button" role="tab" data-t="lis" aria-selected="false">Liste des invités</button>
+  <button type="button" role="tab" data-t="inv" aria-selected="false">Cartes WhatsApp</button>
   <button type="button" role="tab" data-t="bud" aria-selected="false">Budget</button>
   <button type="button" role="tab" data-t="tac" aria-selected="false">Tâches</button>
 </nav>
@@ -72,7 +73,7 @@ button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visib
   <div class="card next"><h2>À faire en premier</h2><ol id="oNext" style="margin:0;padding:0"></ol></div>
   <div class="card next"><h2>Liens</h2><div class="links">
     <a class="btn" href="https://mascarade.adam.com.mu/">Ouvrir la carte</a>
-    <a class="btn" href="https://claude.ai/artifact/1LcnhGQ7pZTutVRmuUwQ4i">Liste des 53 invités</a>
+    <a class="btn" href="https://claude.ai/artifact/1LcnhGQ7pZTutVRmuUwQ4i">Liste en tableur</a>
     <a class="btn" href="https://claude.ai/artifact/LVpE1bWkBBCMVFrr3ztdnv">Plan d’organisation</a></div></div>
 </section>
 
@@ -100,6 +101,21 @@ textarea{font:inherit;width:100%;min-height:76px;border-radius:10px;border:1px s
     <p id="pasteMsg" class="note" role="status">Le nom de la famille et le nombre de personnes sont lus dans le message.</p>
   </div>
   <div class="list" id="list" aria-label="Familles invitées"></div>
+</section>
+
+<!-- Liste complète -->
+<style>
+.grp{display:flex;flex-direction:column;gap:8px;border-left:5px solid var(--line)}
+.grp[data-s="envoyee"]{border-left-color:var(--wait)}.grp[data-s="confirmee"]{border-left-color:var(--ok)}.grp[data-s="declinee"]{border-left-color:var(--no)}.grp[data-s="hotes"]{border-left-color:var(--gold)}
+.grp[data-s="envoyee"] .pill{color:var(--wait)}.grp[data-s="confirmee"] .pill{color:var(--ok)}.grp[data-s="declinee"] .pill{color:var(--no)}.grp[data-s="hotes"] .pill{color:var(--gold)}
+.grp ul{list-style:none;margin:0;padding:0}.grp li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.grp li span{color:var(--mute);font-size:13.5px;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.sum b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.sum span{font-size:12px;color:var(--mute)}
+</style>
+<section id="p-lis" class="panel" hidden style="display:flex;flex-direction:column;gap:12px">
+  <div class="card sum"><div><b id="lTot">53</b><span>invités</span></div><div><b id="lOk">3</b><span>confirmés</span></div><div><b id="lWait">50</b><span>en attente</span></div><div><b id="lNo">0</b><span>absents</span></div></div>
+  <p class="note">Le statut de chaque personne suit celui de sa carte, réglé dans l’onglet Cartes WhatsApp.</p>
+  <div class="list" id="glist" aria-label="Liste complète des invités"></div>
 </section>
 
 <!-- Budget -->
@@ -204,6 +220,29 @@ TACHES.forEach(function(w){var c=el('div','card wk');c.appendChild(el('h2',null,
     l.appendChild(cb);l.appendChild(el('span',null,t[1]));c.appendChild(l);tbox[t[0]]={cb:cb,l:l}});
   $('p-tac').appendChild(c)});
 
+var PL={A:'Aînés',J:'Jeunes',X:'Angle',H:'Bout de table'};
+var HOTES=[['Mushiirah Adam','H'],['Abdoullah Adam','H'],['Ayaan Adam','H']];
+var G={aqeel:[['Aqeel','X'],['Shaistah','X']],auckbarallee:[['Noorina Auckbarallee','X'],['Yassin Auckbarallee','X'],['Ayman Auckbarallee','X']],
+reaz:[['Reaz','X'],['Maman de Shaistah','X']],frere:[['Frère de Shaistah','X'],['Belle-sœur de Shaistah','X']],
+fazul:[['Abdool Rashid Fazul','A'],['Nazma Fazul','A']],nassirah:[['Nassirah Fazul','A']],cassim:[['Goolam Cassim','A'],['Rosida Cassim','A'],['Moshin Cassim','J']],
+fazila:[['Fazila Nuthoo','A']],haashim:[['Haashim Nuthoo','J'],['Hayati Nuthoo','J']],shajedah:[['Shajedah Hobass','A']],mehaad:[['Mehaad Baichoo','A'],['Shamimah Hobass','A']],
+raamiz:[['Raamiz Alladutt','J']],shakeel:[['Shakeel Hobass','J'],['Ishaaq Hobass','J']],ruhomaully:[['Suhayl Ruhomaully','J'],['Hannah Alladutt','J']],
+yadally:[['Hayat Yadally','A'],['Parwin Yadally','A']],abeda:[['Abeda Noorah','A']],azim:[['Azim Noorah','A'],['Housna Noorah','A']],
+wassim:[['Wassim Noorah','J'],['Samiiah KD','J']],waffiq:[['Waffiq Noorah','J'],['Farhanah','J']],toorab:[['Noorani Toorab','A'],['Shadia Toorab','A'],['Suhayl Toorab','J']],
+bassawon:[['Suleiman Bassawon','A'],['Firdaus Bassawon','A'],['Zapheer Bassawon','J'],['Rabiya Bassawon','J']],
+badourkhan:[['Yasine Badourkhan','A'],['Shaeen Badourkhan','A'],['Widaad Badourkhan','J'],['Zaky Badourkhan','J']],
+nadeem:[['Nadeem Cassim','J'],['Shanam Cassim','J'],['Liana Cassim','J'],['Petit garçon Cassim','J']]};
+var grows={};
+function grp(title,people){var c=el('article','card grp'),top=el('div','top'),pill=el('span','pill');top.appendChild(el('div','nm',title));top.appendChild(pill);c.appendChild(top);
+  var ul=el('ul');people.forEach(function(x){var li=el('li',null,x[0]);li.appendChild(el('span',null,PL[x[1]]));ul.appendChild(li)});c.appendChild(ul);$('glist').appendChild(c);return {c:c,pill:pill}}
+(function(){var h=grp('Mushiirah & Abdoullah Adam, les hôtes',HOTES);h.c.dataset.s='hotes';h.pill.textContent='Hôtes';
+  FAM.forEach(function(f){grows[f[0]]=grp(f[1],G[f[0]]||[])})})();
+function paintList(){var ok=HOTES.length,no=0,wait=0,tot=HOTES.length;
+  FAM.forEach(function(f){var s=S[f[0]],g=grows[f[0]],n=(G[f[0]]||[]).length;tot+=n;g.c.dataset.s=s.status;
+    g.pill.textContent=s.status==='confirmee'?'Confirmée · '+s.nb+' sur '+n:LAB[s.status];
+    if(s.status==='confirmee'){ok+=Math.min(s.nb,n);no+=Math.max(0,n-s.nb)}else if(s.status==='declinee')no+=n;else wait+=n});
+  $('lTot').textContent=tot;$('lOk').textContent=ok;$('lWait').textContent=wait;$('lNo').textContent=no}
+
 /* totaux et vue d'ensemble */
 function totals(){var sent=0,rep=0,pers=0,spent=0,done=0,n=FAM.length;
   FAM.forEach(function(f){var s=S[f[0]];if(s.status!=='a-envoyer')sent++;if(s.status==='confirmee'){rep++;pers+=s.nb}if(s.status==='declinee')rep++});
@@ -215,7 +254,7 @@ function totals(){var sent=0,rep=0,pers=0,spent=0,done=0,n=FAM.length;
   $('oTask').textContent=done+'/'+ntask;pct('oTaskB',done/ntask);
   $('bSpent').textContent=rs(spent);$('bLeft').textContent=rs(Math.abs(BUDGET-spent));$('bLeftL').textContent=spent>BUDGET?'Dépassement':'Reste';
   var nx=$('oNext');nx.textContent='';var c=0;TACHES.forEach(function(w){w[1].forEach(function(t){if(!T[t[0]]&&c<4){nx.appendChild(el('li',null,t[1]));c++}})});
-  if(!c)nx.appendChild(el('li',null,'Tout est fait.'))}
+  if(!c)nx.appendChild(el('li',null,'Tout est fait.'));paintList()}
 function days(){var n=Math.ceil((DAY-Date.now())/864e5);$('oDays').textContent=n>0?n:(n===0?'Jour J':'Passé')}
 days();setInterval(days,6e5);totals();
 
