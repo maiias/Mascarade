@@ -282,7 +282,8 @@ display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 18px
     <div class="pin"></div>
     <div class="place"><b>Beau Bassin</b>Île Maurice</div>
   </div>
-  <p class="where">La localisation exacte vous sera envoyée par WhatsApp après votre confirmation.</p>
+  <p class="where" id="whereTxt">La localisation exacte s’affichera ici dès que vous aurez confirmé votre présence.</p>
+  <a class="btn fill" id="mapBtn" hidden style="margin-top:18px" href="https://maps.google.com/?q=-20.219368,57.475952">Ouvrir dans Google Maps</a>
 </section>
 
 <!-- 6. Confirmation -->
@@ -306,6 +307,7 @@ footer .sig{font-family:var(--script);font-size:40px;font-style:normal;line-heig
     <a class="btn wa two" href="https://wa.me/23052531210"><span>Confirmer avec Sisi</span><small>5253 1210</small></a>
     <a class="no" id="no" href="https://wa.me/23052521012">Nous ne pourrons pas venir</a>
     <small>Les boutons ouvrent WhatsApp avec un message déjà prêt.</small>
+    <div class="thanks" id="thanks" hidden><p>Merci pour votre confirmation. Voici la localisation de la soirée.</p><a class="btn fill" href="https://maps.google.com/?q=-20.219368,57.475952">Ouvrir dans Google Maps</a></div>
   </div>
 </section>
 
@@ -346,6 +348,8 @@ background:linear-gradient(100deg,var(--gold-lo) 0,var(--gold) 30%,#fff7d6 50%,v
 .place{font-size:10px;line-height:1.6}.place b{font-size:13px;font-weight:600;color:var(--gold-hi)}
 .rsvp .by{font-style:normal;font-size:12px;color:var(--ivory)}
 .rsvp small{font-size:10px;line-height:1.7}
+.btn[hidden],.thanks[hidden]{display:none}
+.thanks{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px;padding-top:20px;border-top:1px solid rgba(212,174,92,.45);width:100%}.thanks p{margin:0;color:var(--gold-hi);max-width:270px}
 .btn.two{flex-direction:column;gap:2px;padding:12px 26px}.rsvp .btn.two small{font-size:10.5px;letter-spacing:.24em;font-weight:400;opacity:.85;color:inherit;line-height:1.4}
 .nb{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--gold-hi);margin:4px 0 6px}
 .step{display:flex;align-items:center;gap:22px}
@@ -485,6 +489,10 @@ function who(){var k=(location.hash||'').replace('#','').toLowerCase(),f=FAM[k],
   if(n){hello.textContent='Cette invitation est pour';guest.textContent=n;guest.hidden=false}else{hello.textContent='Une invitation pour vous';guest.hidden=true}
   famName=n||'';nb=f?f[1]:2;links()}
 who();addEventListener('hashchange',who);
+/* ---- la localisation se débloque après avoir touché un bouton de confirmation ---- */
+function unlock(){d.getElementById('mapBtn').hidden=false;d.getElementById('thanks').hidden=false;d.getElementById('whereTxt').textContent='Merci pour votre confirmation. Touchez le bouton pour ouvrir l’itinéraire.'}
+was.forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mascarade-confirme','1')}catch(e){}unlock()})});
+try{if(localStorage.getItem('mascarade-confirme')==='1')unlock()}catch(e){}
 
 /* ---- musique (valse romantique pour cordes, composée ici) et effets sonores, en synthèse ---- */
 var AC=window.AudioContext||window.webkitAudioContext,ac=null,master,musicG,sfxG,dly,muted=false,barT=0,nextBar=0,BEAT=.6,snd=d.getElementById('snd');
