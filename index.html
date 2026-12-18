@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Mascarade</title>
+<title>Les Mille et Une Nuits</title>
 <meta name="description" content="Une invitation pour vous. Mercredi 6 janvier 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mascarade.adam.com.mu/">
-<meta property="og:title" content="La Mascarade">
+<meta property="og:title" content="Les Mille et Une Nuits">
 <meta property="og:description" content="Une invitation pour vous. Mercredi 6 janvier 2027.">
-<meta property="og:image" content="https://mascarade.adam.com.mu/apercu.jpg">
+<meta property="og:image" content="https://mascarade.adam.com.mu/apercu-nuits.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- version 5 -->
-<meta name="claude:search" content="Carte d'invitation interactive pour un dîner mascarade en noir et or. On touche un sceau doré pour l'ouvrir, on tire un pompon pour révéler la date, on fait défiler le programme de la soirée et on confirme sa présence par WhatsApp. Faire-part numérique animé, invitation de mariage à ouvrir sur téléphone.">
+<meta name="claude:search" content="Carte d'invitation interactive pour un dîner des Mille et Une Nuits en noir et or. On touche un sceau doré pour l'ouvrir, on tire un pompon pour révéler la date, on fait défiler le programme de la soirée et on confirme sa présence par WhatsApp. Faire-part numérique animé, invitation de mariage à ouvrir sur téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -45,18 +45,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e4a6"/><stop offset=".55" stop-color="#d4ae5c"/><stop offset="1" stop-color="#9c7630"/></linearGradient>
-    <symbol id="mask" viewBox="0 0 230 120">
-      <g fill="url(#g)">
-        <path d="M168 42c6-20 18-34 38-40-10 10-14 22-15 36zM176 46c12-16 26-24 46-24-14 6-24 16-30 30zM160 40c0-18 6-30 20-40-5 12-7 24-6 38z"/>
-        <path fill-rule="evenodd" d="M10 62c0-25 35-32 70-18 12 5 20 8 20 8s8-3 20-8c35-14 70-7 70 18 0 22-30 38-58 32-17-4-26-20-32-20s-15 16-32 20c-28 6-58-10-58-32zm30 0c8-12 32-12 42 2-10 10-32 12-42-2zm120 0c-8-12-32-12-42 2 10 10 32 12 42-2z"/>
-      </g>
-    </symbol>
-    <symbol id="maskdark" viewBox="0 0 230 120">
-      <g fill="currentColor">
-        <path d="M168 42c6-20 18-34 38-40-10 10-14 22-15 36zM176 46c12-16 26-24 46-24-14 6-24 16-30 30zM160 40c0-18 6-30 20-40-5 12-7 24-6 38z"/>
-        <path fill-rule="evenodd" d="M10 62c0-25 35-32 70-18 12 5 20 8 20 8s8-3 20-8c35-14 70-7 70 18 0 22-30 38-58 32-17-4-26-20-32-20s-15 16-32 20c-28 6-58-10-58-32zm30 0c8-12 32-12 42 2-10 10-32 12-42-2zm120 0c-8-12-32-12-42 2 10 10 32 12 42-2z"/>
-      </g>
-    </symbol>
+    <symbol id="mask" viewBox="40 6 160 108"><g fill="url(#g)"><path d="M118 12A50 50 0 1 0 118 108A56 56 0 0 1 118 12z"/><path d="M158 26l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/></g></symbol>
+    <symbol id="maskdark" viewBox="40 6 160 108"><g fill="currentColor"><path d="M118 12A50 50 0 1 0 118 108A56 56 0 0 1 118 12z"/><path d="M158 26l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/></g></symbol>
   </defs>
 </svg>
 
@@ -113,8 +103,8 @@ background:radial-gradient(circle,#fff 0,rgba(255,255,255,.95) 3%,rgba(255,236,1
       <path d="M0 100L50 44L100 100" fill="none" stroke="#d4ae5c" stroke-opacity=".55" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
     </svg>
     <div class="txt">
-      <div class="wel">Bienvenue dans</div>
-      <div class="t shine">La Mascarade</div>
+      <div class="wel">Bienvenue aux</div>
+      <div class="t shine">Mille et Une Nuits</div>
     </div>
     <div class="flap">
       <canvas id="fili" aria-hidden="true"></canvas>
@@ -161,13 +151,13 @@ background:radial-gradient(90% 55% at 50% 30%,rgba(212,174,92,.16),transparent 7
     <canvas id="fili2" aria-hidden="true"></canvas>
     <div class="medal"><svg><use href="#mask"/></svg></div>
     <div class="eyebrow hostname">Mushiirah <span class="amp2">&amp;</span> Abdoullah ADAM</div>
-    <p class="hosts">ont le plaisir de vous inviter à</p>
-    <p class="title shine">La Mascarade</p>
+    <p class="hosts">ont le plaisir de vous inviter aux</p>
+    <p class="title shine">Mille et Une Nuits</p>
     <div class="eyebrow" style="margin-top:14px">en l’honneur de</div>
     <p class="name goldtext" id="n1">Aqeel</p>
     <div class="amp">&amp;</div>
     <p class="name goldtext" id="n2">Shaistah</p>
-    <p class="hosts">Un dîner masqué pour célébrer leur mariage</p>
+    <p class="hosts">Un dîner oriental pour célébrer leur mariage</p>
     <div class="scrollhint"><span class="eyebrow" style="color:inherit">Faites défiler</span>
       <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 8 10-8M3 11l10 8 10-8"/></svg></div>
   </div>
@@ -220,7 +210,7 @@ color:var(--gold-hi);border:1px solid var(--gold);border-radius:40px;padding:15p
     <div class="count" aria-label="Temps restant avant la soirée">
       <div><b id="cd">–</b><span>Jours</span></div><div><b id="ch">–</b><span>Heures</span></div><div><b id="cm">–</b><span>Min</span></div><div><b id="cs">–</b><span>Sec</span></div>
     </div>
-    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=La%20Mascarade&dates=20270106T140000Z/20270106T190000Z&location=Beau%20Bassin%2C%20Maurice&details=D%C3%AEner%20masqu%C3%A9%20en%20l%E2%80%99honneur%20d%E2%80%99Aqeel%20et%20Shaistah.%20Tenue%20%3A%20tout%20en%20blanc.">Ajouter au calendrier</a>
+    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Les%20Mille%20et%20Une%20Nuits&dates=20270106T140000Z/20270106T190000Z&location=Beau%20Bassin%2C%20Maurice&details=D%C3%AEner%20oriental%20en%20l%E2%80%99honneur%20d%E2%80%99Aqeel%20et%20Shaistah.%20Tenue%20%3A%20tout%20en%20blanc.">Ajouter au calendrier</a>
   </div>
 </section>
 
@@ -243,7 +233,7 @@ display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 18px
   <div class="eyebrow">Faites glisser</div>
   <h2 class="goldtext">La soirée, acte par acte</h2>
   <div class="acts" id="acts" tabindex="0" aria-label="Programme de la soirée">
-    <article class="act"><div class="ico"><svg width="56" height="30"><use href="#maskdark"/></svg></div><div class="when">Acte I</div><h3>Le bal des masques</h3><p>Votre masque vous attend à votre place, avec une surprise à votre nom.</p></article>
+    <article class="act"><div class="ico"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3v4M17 7h10l3 7H14zM14 14h16v15l-4 6H18l-4-6zM18 35h8v4h-8zM22 14v21M14 22h16"/></svg></div><div class="when">Acte I</div><h3>L’arrivée au palais</h3><p>Les lanternes sont allumées. Une surprise à votre nom vous attend à votre place.</p></article>
     <article class="act"><div class="ico"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8h24L22 23zM22 23v13M14 38h16M27 8l5-5"/></svg></div><div class="when">Acte II</div><h3>Le cocktail</h3><p>Boissons fraîches et bouchées maison pour bien commencer.</p></article>
     <article class="act"><div class="ico"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 30h32M9 30a13 13 0 0126 0M22 14v-4M4 35h36"/></svg></div><div class="when">Acte III</div><h3>Le buffet</h3><p>Le buffet sera ouvert.</p></article>
     <article class="act"><div class="ico"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 38h28M11 38v-8h22v8M15 30v-7h14v7M19 23v-6h6v6M22 17v-4M22 9c-2 2-2 4 0 4s2-2 0-4z"/></svg></div><div class="when">Acte IV</div><h3>Les mariés</h3><p>Quelques mots d’Aqeel et Shaistah, puis la pièce montée.</p></article>
@@ -270,7 +260,6 @@ display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 18px
     <h2 class="goldtext">Tout en blanc</h2>
     <div class="sw2"><div><i style="background:linear-gradient(135deg,#fff,#e9e4da)"></i></div></div>
     <p>Tous les invités sont attendus vêtus de blanc, de la tête aux pieds.</p>
-    <p>Le masque est offert : il vous attendra sur la table.</p>
   </div>
 </section>
 
@@ -385,6 +374,17 @@ main{max-width:var(--cw)}
 .scrollhint{margin-top:0}.scrollhint .eyebrow{display:none}
 .arch .hostname{text-transform:none;letter-spacing:.24em;font-size:clamp(11px,calc(var(--vh)*1.95),22px)}.hostname .amp2{font-size:1.1em;letter-spacing:0}
 .signame{font-family:var(--caps);font-size:15px;letter-spacing:.5em;color:var(--gold);margin:-4px -.5em 0 0}
+
+/* Mille et Une Nuits : ciel de nuit indigo, étoiles et lanternes par-dessus tout, sections qui apparaissent */
+body{background:var(--glit,none),radial-gradient(130% 60% at 50% 0,#1b1740 0,#0e0c1c 48%,#08070b 100%) fixed,var(--night)}
+.js #cover{background:var(--glit,none),radial-gradient(90% 60% at 50% 40%,#231d44,#0b0916 62%,#050408 100%)}
+#fx{z-index:25}#snd{z-index:26}
+#cover .t{font-size:calc(var(--w)*.1)}
+#seal svg{width:calc(var(--w)*.09);height:calc(var(--w)*.055)}#seal .mono{font-size:calc(var(--w)*.048)}
+.title{font-size:min(calc(var(--cw)*.118),calc(var(--vh)*7.2));white-space:nowrap}
+.js .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 </style>
 
 <script>
@@ -392,20 +392,39 @@ main{max-width:var(--cw)}
 var d=document,root=d.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 root.classList.add('js');
 
-/* ---- poussière d'or et confettis ---- */
-var cv=d.getElementById('fx'),cx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),dust=[],conf=[];
+/* ---- ciel magique : étoiles qui scintillent, étoiles filantes, lanternes, poussière d'or sous le doigt ---- */
+var cv=d.getElementById('fx'),cx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),stars=[],conf=[],shoot=[],lan=[],nextShoot=2600,swirl=null;
 function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 size();addEventListener('resize',size);
-for(var i=0;i<34;i++)dust.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2,v:.00025+Math.random()*.0006,p:Math.random()*6.3});
-function burst(x,y,n){if(reduce)return;var cols=['#f6e4a6','#d4ae5c','#a8822f','#efe6d2','#3b3140'];
-  for(var i=0;i<n;i++){var a=Math.random()*6.3,s=3+Math.random()*8;conf.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],l:1})}}
-var t0=0;function frame(t){var dt=Math.min(40,t-t0);t0=t;cx.clearRect(0,0,W,H);
-  for(var i=0;i<dust.length;i++){var p=dust[i];p.y-=p.v*dt/16;if(p.y<-.02)p.y=1.02;var tw=.35+.65*(.5+.5*Math.sin(t/700+p.p));
-    cx.globalAlpha=tw*.8;cx.fillStyle='#e9c979';cx.beginPath();cx.arc(p.x*W+Math.sin(t/1800+p.p)*14,p.y*H,p.r,0,6.3);cx.fill()}
-  for(var j=conf.length-1;j>=0;j--){var c=conf[j];c.vy+=.22;c.vx*=.985;c.x+=c.vx;c.y+=c.vy;c.r+=c.vr;c.l-=.006;if(c.l<=0||c.y>H+30){conf.splice(j,1);continue}
-    cx.globalAlpha=Math.min(1,c.l*2);cx.save();cx.translate(c.x,c.y);cx.rotate(c.r);cx.fillStyle=c.c;cx.fillRect(-c.w/2,-c.h/2,c.w,c.h);cx.restore()}
+for(var i=0;i<44;i++)stars.push({x:Math.random(),y:Math.random(),r:.5+Math.random()*1.5,v:.00006+Math.random()*.00016,p:Math.random()*6.3,big:Math.random()<.3});
+for(var l=0;l<4;l++)lan.push({side:l%2,y:.25+l*.3,s:.62+Math.random()*.4,v:.00005+Math.random()*.00004,p:Math.random()*6.3});
+var GOLD=['#fff7d6','#f6e4a6','#d4ae5c','#e9c979','#efe6d2'];
+function glint(x,y,r){cx.beginPath();cx.moveTo(x,y-r);cx.quadraticCurveTo(x,y,x+r,y);cx.quadraticCurveTo(x,y,x,y+r);cx.quadraticCurveTo(x,y,x-r,y);cx.quadraticCurveTo(x,y,x,y-r);cx.fill()}
+function burst(x,y,n){if(reduce)return;for(var i=0;i<n;i++){var a=Math.random()*6.3,s=2+Math.random()*8;conf.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,g:.12,r:3+Math.random()*7,c:GOLD[i%GOLD.length],l:1,f:.008+Math.random()*.008})}}
+function spark(x,y){if(reduce||conf.length>260)return;for(var i=0;i<2;i++)conf.push({x:x+(Math.random()-.5)*10,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2-.3,g:.015,r:2+Math.random()*4,c:GOLD[(Math.random()*GOLD.length)|0],l:1,f:.022+Math.random()*.02})}
+function genie(x,y){if(!reduce)swirl={x:x,y:y,t:0}}
+function lantern(x,y,s,fl){var g=cx.createRadialGradient(x,y,0,x,y,44*s);g.addColorStop(0,'rgba(255,196,104,'+(.36*fl)+')');g.addColorStop(1,'rgba(255,196,104,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,44*s,0,6.3);cx.fill();
+  cx.save();cx.translate(x,y);cx.scale(s,s);cx.fillStyle='rgba(255,216,146,'+(.5+.35*fl)+')';cx.beginPath();cx.moveTo(-7,-9);cx.lineTo(7,-9);cx.lineTo(10,2);cx.lineTo(6,12);cx.lineTo(-6,12);cx.lineTo(-10,2);cx.closePath();cx.fill();
+  cx.strokeStyle='#c79a3e';cx.lineWidth=1.3;cx.stroke();cx.beginPath();cx.moveTo(0,-9);cx.lineTo(0,12);cx.moveTo(-10,2);cx.lineTo(10,2);cx.stroke();
+  cx.fillStyle='#c79a3e';cx.beginPath();cx.moveTo(-8,-9);cx.lineTo(0,-18);cx.lineTo(8,-9);cx.closePath();cx.fill();cx.beginPath();cx.arc(0,-20.5,2.2,0,6.3);cx.stroke();cx.fillRect(-5,12,10,2.6);cx.restore()}
+var t0=0;function frame(t){var dt=Math.min(40,t-t0),k=dt/16;t0=t;cx.clearRect(0,0,W,H);
+  for(var i=0;i<stars.length;i++){var p=stars[i];p.y-=p.v*k;if(p.y<-.02)p.y=1.02;var tw=.5+.5*Math.sin(t/(520+p.p*90)+p.p*7);cx.globalAlpha=.15+tw*.8;cx.fillStyle=p.big?'#fff7d6':'#e9c979';
+    if(p.big)glint(p.x*W,p.y*H,p.r*(2.2+tw*2.6));else{cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,6.3);cx.fill()}}
+  for(var q=0;q<lan.length;q++){var L=lan[q];L.y-=L.v*dt;if(L.y<-.12){L.y=1.12;L.s=.62+Math.random()*.4}var fl=.75+.25*Math.sin(t/260+L.p*3);cx.globalAlpha=.8;
+    lantern((L.side?W-22*L.s:22*L.s)+Math.sin(t/2100+L.p)*9,L.y*H,L.s,fl)}
+  if(t>nextShoot){shoot.push({x:W*(.35+Math.random()*.75),y:H*Math.random()*.4,vx:-(7+Math.random()*5),vy:3+Math.random()*2.4,l:1});nextShoot=t+3600+Math.random()*5200}
+  for(var s2=shoot.length-1;s2>=0;s2--){var S=shoot[s2];S.x+=S.vx*k;S.y+=S.vy*k;S.l-=.016*k;if(S.l<=0){shoot.splice(s2,1);continue}
+    var tg=cx.createLinearGradient(S.x,S.y,S.x-S.vx*11,S.y-S.vy*11);tg.addColorStop(0,'rgba(255,247,214,'+S.l+')');tg.addColorStop(1,'rgba(255,247,214,0)');cx.globalAlpha=1;cx.strokeStyle=tg;cx.lineWidth=1.8;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(S.x,S.y);cx.lineTo(S.x-S.vx*11,S.y-S.vy*11);cx.stroke();cx.globalAlpha=S.l;cx.fillStyle='#fff7d6';glint(S.x,S.y,5)}
+  if(swirl){swirl.t+=dt;var ph=swirl.t/110;for(var w=0;w<3;w++)conf.push({x:swirl.x+Math.sin(ph+w*2.1)*(10+swirl.t/26),y:swirl.y-swirl.t/5,vx:Math.cos(ph+w*2.1)*1.6,vy:-1.2-Math.random()*1.5,g:-.01,r:2.5+Math.random()*5,c:GOLD[w],l:1,f:.011+Math.random()*.008});if(swirl.t>1500)swirl=null}
+  for(var j=conf.length-1;j>=0;j--){var c=conf[j];c.vy+=c.g*k;c.vx*=.985;c.x+=c.vx*k;c.y+=c.vy*k;c.l-=c.f*k;if(c.l<=0||c.y>H+30||c.y<-40){conf.splice(j,1);continue}
+    cx.globalAlpha=Math.min(1,c.l*1.6);cx.fillStyle=c.c;glint(c.x,c.y,c.r*(.45+.55*c.l)*(1+.35*Math.sin(t/90+j)))}
   cx.globalAlpha=1;requestAnimationFrame(frame)}
 if(!reduce)requestAnimationFrame(frame);
+var lastT=0;function trail(x,y){var n=Date.now();if(n-lastT<32)return;lastT=n;spark(x,y)}
+d.addEventListener('touchmove',function(e){var c=e.touches[0];if(c)trail(c.clientX,c.clientY)},{passive:true});
+d.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')trail(e.clientX,e.clientY)},{passive:true});
+d.addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY,9)},{passive:true});
 
 /* ---- paillettes du carton et arabesques du rabat ---- */
 (function(){var c=d.createElement('canvas');c.width=c.height=320;var g=c.getContext('2d'),cols=['255,255,255','246,228,166','212,174,92','150,140,120'];
@@ -441,10 +460,20 @@ var cover=d.getElementById('cover'),seal=d.getElementById('seal'),n1=d.getElemen
 function type(el,txt,done){el.textContent='';el.classList.add('caret');var i=0;(function step(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(step,150);else{el.classList.remove('caret');done&&done()}})()}
 d.body.classList.add('locked');
 var A=n1.textContent,B=n2.textContent;if(!reduce){n1.textContent='';n2.textContent=''}
-seal.addEventListener('click',function(){audioStart();cover.classList.add('breaking');var r=seal.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,130);
+seal.addEventListener('click',function(){audioStart();cover.classList.add('breaking');var r=seal.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,150);genie(r.left+r.width/2,r.top+r.height/2);
   setTimeout(function(){cover.classList.add('open');d.body.classList.remove('locked')},reduce?0:750);
   setTimeout(function(){cover.style.display='none'},1900);
   if(!reduce)setTimeout(function(){type(n1,A,function(){type(n2,B)})},1500)});
+
+/* ---- les titres longs tiennent toujours sur une ligne, quelle que soit la police chargée ---- */
+function fit(){[].forEach.call(d.querySelectorAll('.title,#cover .t'),function(el){el.style.fontSize='';var P=el.parentElement,cs=getComputedStyle(P),room=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6,fs=parseFloat(getComputedStyle(el).fontSize),n=0;
+  if(room<=0)return;while(el.scrollWidth>room&&n++<24){fs*=.96;el.style.fontSize=fs+'px'}})}
+fit();addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);setTimeout(fit,1800);
+
+/* ---- chaque section apparaît en douceur, avec une pincée d'étincelles ---- */
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target);
+  var h=e.target.querySelector('h2,.sig');if(h&&!d.body.classList.contains('locked')){var r=h.getBoundingClientRect();for(var i=0;i<5;i++)burst(r.left+r.width*(.15+.175*i),r.top+r.height/2,5)}})},{threshold:.16});
+  [].forEach.call(d.querySelectorAll('main>section:not(.arch),main>footer'),function(el){el.classList.add('rv');io.observe(el)})}
 
 /* ---- rouleau à tirer ---- */
 var sheet=d.getElementById('sheet'),pad=d.getElementById('pad'),tas=d.getElementById('tassel'),hint=d.getElementById('pullhint'),open=false,sy=0,moved=0,drag=false;
@@ -503,8 +532,8 @@ var ALIAS={"bassaone": "bassawon", "badoorkhan": "badourkhan", "nasseerah": "nas
 var was=[].slice.call(d.querySelectorAll('a.wa')),base=was.map(function(a){return a.getAttribute('href').split('?')[0]});
 var nb=2,nbEl=d.getElementById('nb'),no=d.getElementById('no'),noBase=no.getAttribute('href'),famName='';
 function links(){nbEl.textContent=nb;d.getElementById('nbw').textContent=nb>1?'personnes':'personne';
-  var hi='Assalamou Alaikoum,\n',sign='\n\n'+(famName||'(Votre nom)'),msg=encodeURIComponent(hi+'Nous confirmons notre présence à La Mascarade d’A & S.\nNous serons '+nb+' pers.'+sign);
-  was.forEach(function(a,i){a.href=base[i]+'?text='+msg});no.href=noBase+'?text='+encodeURIComponent(hi+'Nous ne pourrons malheureusement pas être présents à La Mascarade d’A & S.'+sign)}
+  var hi='Assalamou Alaikoum,\n',sign='\n\n'+(famName||'(Votre nom)'),msg=encodeURIComponent(hi+'Nous confirmons notre présence aux Mille et Une Nuits d’A & S.\nNous serons '+nb+' pers.'+sign);
+  was.forEach(function(a,i){a.href=base[i]+'?text='+msg});no.href=noBase+'?text='+encodeURIComponent(hi+'Nous ne pourrons malheureusement pas être présents aux Mille et Une Nuits d’A & S.'+sign)}
 d.getElementById('minus').onclick=function(){if(nb>1){nb--;links();sfx('pop')}};d.getElementById('plus').onclick=function(){if(nb<12){nb++;links();sfx('pop')}};
 function who(){var k=(location.hash||'').replace('#','').toLowerCase(),f=FAM[k],n=f&&f[0],hello=d.getElementById('hello'),guest=d.getElementById('guest');
   if(n){hello.textContent='Cette invitation est pour';guest.textContent=n;guest.hidden=false}else{hello.textContent='Une invitation pour vous';guest.hidden=true}
@@ -515,14 +544,14 @@ function unlock(){d.getElementById('mapBtn').hidden=false;d.getElementById('than
 was.forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('mascarade-confirme','1')}catch(e){}unlock()})});
 try{if(localStorage.getItem('mascarade-confirme')==='1')unlock()}catch(e){}
 
-/* ---- musique (valse romantique pour cordes, composée ici) et effets sonores, en synthèse ---- */
-var AC=window.AudioContext||window.webkitAudioContext,ac=null,master,musicG,sfxG,dly,muted=false,barT=0,nextBar=0,BEAT=.6,snd=d.getElementById('snd');
-var CH={G:[43,[55,59,62]],Df:[42,[57,62,66]],Em:[40,[55,59,64]],C:[48,[55,60,64]],Gb:[47,[55,59,62]],Am:[45,[57,60,64]],D:[50,[57,62,66]],D7:[50,[57,60,66]],B7:[47,[57,59,63]]},
-PROG=['G','Df','Em','C','Gb','Am','D','D7','G','B7','Em','C','Am','D7','G','G'],
-MEL=[[[74,0,2],[79,2,1]],[[78,0,2],[81,2,1]],[[79,0,1],[83,1,1],[88,2,1]],[[88,0,2],[86,2,.5],[84,2.5,.5]],
-[[86,0,2],[83,2,1]],[[84,0,1],[81,1,1],[76,2,1]],[[81,0,2],[78,2,1]],[[78,0,1],[81,1,1],[84,2,1]],
-[[83,0,2],[86,2,1]],[[87,0,2],[90,2,1]],[[91,0,1.5],[90,1.5,.5],[88,2,1]],[[88,0,1],[84,1,1],[79,2,1]],
-[[81,0,1],[84,1,1],[88,2,1]],[[86,0,1.5],[84,1.5,.5],[81,2,1]],[[83,0,1],[79,1,1],[74,2,1]],[[79,0,3]]];
+/* ---- musique (mélodie orientale en mode hijaz, cordes et notes pincées, composée ici) et effets sonores, en synthèse ---- */
+var AC=window.AudioContext||window.webkitAudioContext,ac=null,master,musicG,sfxG,dly,muted=false,barT=0,nextBar=0,BEAT=.66,snd=d.getElementById('snd');
+var CH={D:[38,[57,62,66]],Eb:[39,[58,63,67]],Cm:[36,[55,60,63]],Gm:[43,[58,62,67]]},
+PROG=['D','D','Eb','D','Gm','Gm','Eb','D','D','Cm','Eb','D','Gm','Eb','D','D'],
+MEL=[[[74,0,2],[75,2,.5],[78,2.5,.5]],[[79,0,1.5],[78,1.5,.5],[75,2,.5],[74,2.5,.5]],[[75,0,1],[79,1,1],[82,2,1]],[[81,0,2],[78,2,1]],
+[[79,0,1],[82,1,1],[86,2,1]],[[86,0,1.5],[84,1.5,.5],[82,2,1]],[[82,0,1],[79,1,.5],[78,1.5,.5],[75,2,1]],[[74,0,3]],
+[[81,0,1],[82,1,.5],[81,1.5,.5],[78,2,1]],[[79,0,2],[84,2,1]],[[82,0,1.5],[79,1.5,.5],[75,2,1]],[[78,0,2],[81,2,1]],
+[[86,0,1],[87,1,.5],[86,1.5,.5],[82,2,1]],[[82,0,1],[79,1,1],[75,2,1]],[[78,0,1],[75,1,1],[74,2,1]],[[74,0,3]]];
 function hz(m){return 440*Math.pow(2,(m-69)/12)}
 function bell(dest,m,t,dur,vol){var g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);g.connect(dest);
   [[1,1],[2,.28],[3.01,.1],[4.2,.05]].forEach(function(h){var o=ac.createOscillator(),gg=ac.createGain();o.frequency.value=hz(m)*h[0];gg.gain.value=h[1];o.connect(gg);gg.connect(g);o.start(t);o.stop(t+dur+.05)})}
@@ -534,7 +563,7 @@ function bow(dest,m,t,dur,vol,cut){var g=ac.createGain(),lp=ac.createBiquadFilte
   lp.type='lowpass';lp.frequency.value=cut;lp.Q.value=.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.14);g.gain.setValueAtTime(vol,t+Math.max(.15,dur-.05));g.gain.linearRampToValueAtTime(0,t+dur+.32);
   lfo.frequency.value=5.4;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.0045,t+.45);lfo.connect(lg);lfo.start(t);lfo.stop(t+dur+.4);
   [-6,6].forEach(function(c){var o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;lg.connect(o.frequency);o.connect(lp);o.start(t);o.stop(t+dur+.4)});lp.connect(g);g.connect(dest)}
-function playBar(i,t){var ch=CH[PROG[i]],bar=3*BEAT;bow(musicG,ch[0],t,bar-.05,.085,700);
+function playBar(i,t){var ch=CH[PROG[i]],bar=3*BEAT;bow(musicG,ch[0],t,bar-.05,.085,700);soft(musicG,ch[0]+12,t,.34,.11,'sine');soft(musicG,ch[0]+24,t+BEAT*1.5,.12,.035,'triangle');
   ch[1].forEach(function(m){bow(musicG,m,t,bar-.05,.02,1300)});
   for(var k=1;k<3;k++)ch[1].forEach(function(m){soft(musicG,m+12,t+BEAT*k,.5,.03,'triangle')});
   MEL[i].forEach(function(n){bow(musicG,n[0],t+n[1]*BEAT,n[2]*BEAT,.075,2600)})}
@@ -549,8 +578,8 @@ function audioStart(){if(ac||!AC)return;
   var t=ac.currentTime;musicG.gain.setValueAtTime(0,t);musicG.gain.linearRampToValueAtTime(.85,t+3.5);
   if(ac.state==='suspended')ac.resume();barT=t+1.1;sfx('open');setInterval(sched,250);sched();snd.hidden=false}catch(e){ac=null}}
 function sfx(k){if(!ac||muted)return;try{var t=ac.currentTime+.01;
-  if(k==='open'){[0,3,7,12,15,19,24,27,31,36].forEach(function(st,i){bell(sfxG,69+st,t+i*.055,1.5,.085)});noise(t,.8,500,7000,.13)}
-  else if(k==='reveal'){noise(t,.55,3200,450,.15);[69,76,81,84,88].forEach(function(m,i){bell(sfxG,m,t+.18+i*.07,1.8,.08)})}
+  if(k==='open'){[62,63,66,67,69,70,72,74,75,78,79,81,82,86,90].forEach(function(m,i){bell(sfxG,m,t+i*.05,1.6,.075)});noise(t,.8,500,7000,.13)}
+  else if(k==='reveal'){noise(t,.55,3200,450,.15);[74,78,81,82,86].forEach(function(m,i){bell(sfxG,m,t+.18+i*.07,1.8,.08)})}
   else if(k==='paper'){noise(t,.4,500,2800,.12)}
   else if(k==='tick'){soft(sfxG,93,t,.09,.07,'sine')}
   else if(k==='pop'){soft(sfxG,81,t,.12,.1,'sine');soft(sfxG,88,t+.05,.14,.08,'sine')}}catch(e){}}
