@@ -50,6 +50,13 @@ button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visib
   <button type="button" role="tab" data-t="tac" aria-selected="false">Tâches</button>
 </nav>
 <p class="note" id="state">Chargement des données enregistrées…</p>
+<div class="card sync" id="sync" hidden>
+  <p id="syncMsg"></p>
+  <div class="links"><button type="button" class="primary" id="syncOn" hidden>Activer la synchronisation</button>
+    <a class="btn primary" id="syncShare" hidden>Envoyer le lien à Sisi</a><button type="button" id="syncCopy" hidden>Copier le code</button></div>
+  <p class="note" id="syncCode" hidden></p>
+</div>
+<style>.sync{display:flex;flex-direction:column;gap:10px}.sync p{margin:0}.sync[data-ok="1"]{border-left:5px solid var(--ok)}.sync[data-ok="0"]{border-left:5px solid var(--wait)}#syncCode{word-break:break-all;user-select:all;-webkit-user-select:all}</style>
 
 <!-- Vue d'ensemble -->
 <style>
@@ -168,7 +175,7 @@ function pct(i,v){$(i).style.width=Math.max(0,Math.min(100,v*100))+'%'}
 /* enregistrement */
 function save(coll,id,obj){obj.maj=new Date().toISOString();
   if(db){db.doc(coll+'/'+id).set(obj).catch(function(){$('state').textContent='Cette modification n’a pas pu être enregistrée. Réessayez dans un instant.'})}
-  else if(local){try{localStorage.setItem('mascarade-bord',JSON.stringify({S:S,R:R,T:T}))}catch(e){}}}
+  else if(local){M[coll+'/'+id]=obj.maj;keep();dirty=true;later()}}
 
 /* onglets */
 [].forEach.call(d.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){
@@ -264,9 +271,37 @@ var ALIAS={"bassaone": "bassawon", "badoorkhan": "badourkhan", "nasseerah": "nas
 function applyS(k,v){k=ALIAS[k]||k;if(!S[k]||!v)return;if(LAB[v.status])S[k].status=v.status;if(typeof v.nb==='number'&&v.nb>0&&v.nb<=15)S[k].nb=v.nb;paintS(k)}
 function applyR(k,v){if(!(k in R)||!v)return;R[k]=typeof v.reel==='number'?v.reel:null;if(d.activeElement!==binp[k])binp[k].value=R[k]==null?'':R[k]}
 function applyT(k,v){if(!(k in T)||!v)return;T[k]=!!v.fait;tbox[k].cb.checked=T[k];tbox[k].l.classList.toggle('done',T[k])}
-function useLocal(){local=true;clearTimeout(timer);try{var o=JSON.parse(localStorage.getItem('mascarade-bord')||'{}');
-  Object.keys(o.S||{}).forEach(function(k){applyS(k,o.S[k])});Object.keys(o.R||{}).forEach(function(k){applyR(k,{reel:o.R[k]})});Object.keys(o.T||{}).forEach(function(k){applyT(k,{fait:o.T[k]})})}catch(e){}
-  totals();stateEl.textContent='Données gardées sur cet appareil seulement.'}
+/* ---- hors de Claude : les données sont gardées sur l'appareil et, si la synchronisation est activée, partagées entre les téléphones
+        par un petit fichier en ligne (jsonblob.com). Chaque ligne porte l'heure de sa dernière modification : la plus récente l'emporte. ---- */
+var M={},dirty=false,tmo=null,busy=false,SYNC_ID='',API='https://jsonblob.com/api/jsonBlob',sid='',syncEl=$('sync'),lastOk=0;
+function keep(){try{localStorage.setItem('mascarade-bord',JSON.stringify({S:S,R:R,T:T,M:M}))}catch(e){}}
+function items(){var o={};FAM.forEach(function(f){var k='suivi/'+f[0];if(M[k])o[k]={status:S[f[0]].status,nb:S[f[0]].nb,maj:M[k]}});
+  POSTES.forEach(function(p){var k='budget/'+p[0];if(M[k])o[k]={reel:R[p[0]],maj:M[k]}});Object.keys(T).forEach(function(t){var k='taches/'+t;if(M[k])o[k]={fait:T[t],maj:M[k]}});return o}
+function merge(remote){var ch=false,behind=false;Object.keys(remote||{}).forEach(function(k){var v=remote[k];if(!v||typeof v.maj!=='string')return;if(M[k]&&M[k]>=v.maj){if(M[k]>v.maj)behind=true;return}
+    var c=k.split('/'),id=c[1];if(c[0]==='suivi')applyS(id,v);else if(c[0]==='budget')applyR(id,v);else if(c[0]==='taches')applyT(id,v);else return;M[k]=v.maj;ch=true});
+  Object.keys(M).forEach(function(k){if(!remote||!remote[k])behind=true});if(ch){totals();keep()}return behind}
+function paintSync(ok,msg){syncEl.hidden=false;syncEl.dataset.ok=ok?'1':'0';$('syncMsg').textContent=msg;$('syncOn').hidden=!!sid;$('syncShare').hidden=!sid;$('syncCopy').hidden=!sid;$('syncCode').hidden=!sid;
+  if(sid){var link=location.origin+location.pathname+'#s='+sid;$('syncCode').textContent='Code : '+sid;$('syncShare').href='https://wa.me/?text='+encodeURIComponent('Le tableau de bord des Mille et Une Nuits, synchronisé entre nous :\n'+link)}}
+function hm(){var n=new Date();return n.getHours()+' h '+('0'+n.getMinutes()).slice(-2)}
+function pull(then){if(!sid||busy)return;busy=true;fetch(API+'/'+sid,{headers:{Accept:'application/json'},cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){busy=false;
+    var behind=merge(j&&j.items);lastOk=Date.now();paintSync(true,'Synchronisé avec les autres téléphones à '+hm()+'.');if(behind||dirty){dirty=true;if(then!==false)push()}}).catch(function(){busy=false;paintSync(false,'Synchronisation en pause (pas de réseau ou service indisponible). Vos saisies restent sur cet appareil et partiront au retour du réseau.')})}
+function push(){if(!sid||busy||!dirty)return;busy=true;dirty=false;fetch(API+'/'+sid,{headers:{Accept:'application/json'},cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){merge(j&&j.items);var all=Object.assign({},(j&&j.items)||{},items());
+    return fetch(API+'/'+sid,{method:'PUT',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({v:1,items:all})})}).then(function(r){busy=false;if(!r.ok)throw new Error(r.status);lastOk=Date.now();paintSync(true,'Synchronisé avec les autres téléphones à '+hm()+'.');if(dirty)later()})
+  .catch(function(){busy=false;dirty=true;paintSync(false,'Synchronisation en pause (pas de réseau ou service indisponible). Vos saisies restent sur cet appareil et partiront au retour du réseau.')})}
+function later(){clearTimeout(tmo);tmo=setTimeout(push,500)}
+function startSync(id){sid=id;try{localStorage.setItem('nuits-sync',id)}catch(e){}paintSync(true,'Synchronisation en cours…');pull();setInterval(function(){if(!d.hidden)pull()},7000);d.addEventListener('visibilitychange',function(){if(!d.hidden)pull()})}
+$('syncOn').addEventListener('click',function(){var b=this;b.disabled=true;$('syncMsg').textContent='Création de l’espace partagé…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({v:1,items:items()})}).then(function(r){if(!r.ok)throw new Error('refus '+r.status);
+    var loc=r.headers.get('Location')||r.headers.get('location')||r.headers.get('X-jsonblob-id')||r.headers.get('x-jsonblob')||'',id=(loc.match(/([0-9a-zA-Z-]{12,})\/?$/)||[])[1];if(!id)throw new Error('code illisible');startSync(id)})
+  .catch(function(e){b.disabled=false;syncEl.dataset.ok='0';$('syncMsg').textContent='La synchronisation n’a pas pu être activée ('+(e&&e.message||'erreur')+'). Rien n’est perdu : vos données restent sur cet appareil.'})});
+$('syncCopy').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText(sid).then(function(){b.textContent='Code copié';setTimeout(function(){b.textContent='Copier le code'},1800)})}catch(e){}});
+function useLocal(){local=true;clearTimeout(timer);try{var o=JSON.parse(localStorage.getItem('mascarade-bord')||'{}'),now=new Date().toISOString();M=o.M||{};
+  Object.keys(o.S||{}).forEach(function(k){applyS(k,o.S[k]);k=ALIAS[k]||k;var f=FAM.filter(function(x){return x[0]===k})[0];if(f&&!M['suivi/'+k]&&(S[k].status!=='a-envoyer'||S[k].nb!==f[2]))M['suivi/'+k]=now});
+  Object.keys(o.R||{}).forEach(function(k){applyR(k,{reel:o.R[k]});if(k in R&&R[k]!=null&&!M['budget/'+k])M['budget/'+k]=now});
+  Object.keys(o.T||{}).forEach(function(k){applyT(k,{fait:o.T[k]});if(k in T&&T[k]&&!M['taches/'+k])M['taches/'+k]=now})}catch(e){}
+  totals();keep();stateEl.textContent='Données gardées sur cet appareil.';
+  var h=(location.hash.match(/s=([0-9a-zA-Z-]{12,})/)||[])[1],st='';try{st=localStorage.getItem('nuits-sync')||''}catch(e){}
+  var id=h||st||SYNC_ID;if(id){dirty=Object.keys(M).length>0;startSync(id)}else paintSync(false,'Ce tableau n’est pas encore partagé : chaque téléphone garde ses propres saisies. Activez la synchronisation pour que Sisi et vous voyiez la même chose.')}
 function sub(coll,fn){db.collection(coll).onSnapshot(function(snap){snap.docs.forEach(function(doc){fn(doc.id,doc.data())});totals();
   if(!snap.metadata.fromCache&&++got>=3){clearTimeout(timer);stateEl.textContent='Tout est enregistré et se retrouve sur vos appareils.'}},
   function(){clearTimeout(timer);stateEl.textContent='Les données enregistrées sont indisponibles pour le moment.'})}
