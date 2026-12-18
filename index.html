@@ -642,10 +642,10 @@ var FAM={
  'badourkhan':['Mr & Mme Yasine Badourkhan & Famille',4],
  'cassim':['Mr & Mme Goolam Cassim & Famille',3],
  'nadeem':['Mr & Mme Nadeem Cassim & Famille',4],
- 'reaz':['Mr & Mme Reaz',2],
- 'frere':['Le frère de Shaistah & son épouse',2]
+ 'reaz':['Mr & Mme Reaz Imambaccus',2],
+ 'ijaz':['Mr & Mme Ijaz Imambaccus',2]
 };
-var ALIAS={"bassaone": "bassawon", "badoorkhan": "badourkhan", "nasseerah": "nassirah", "ashim": "haashim", "sadjeda": "shajedah", "bedah": "abeda", "nadim": "nadeem"};Object.keys(ALIAS).forEach(function(k){FAM[k]=FAM[ALIAS[k]]});
+var ALIAS={"bassaone": "bassawon", "badoorkhan": "badourkhan", "nasseerah": "nassirah", "ashim": "haashim", "sadjeda": "shajedah", "bedah": "abeda", "nadim": "nadeem", "frere": "ijaz"};Object.keys(ALIAS).forEach(function(k){FAM[k]=FAM[ALIAS[k]]});
 var was=[].slice.call(d.querySelectorAll('a.wa')),base=was.map(function(a){return a.getAttribute('href').split('?')[0]});
 var nb=2,nbEl=d.getElementById('nb'),no=d.getElementById('no'),noBase=no.getAttribute('href'),famName='';
 function links(){nbEl.textContent=nb;d.getElementById('nbw').textContent=nb>1?'personnes':'personne';
