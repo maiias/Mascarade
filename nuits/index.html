@@ -523,7 +523,7 @@ var TALES=[['Premier','L’arrivée au palais','Les lanternes sont allumées. Un
 ['Quatrième','Les mariés','Quelques mots d’Aqeel et Shaistah, puis la pièce montée.'],
 ['Cinquième','La surprise des photos','Chaque famille passe devant l’objectif. Une surprise l’y attend.'],
 ['Sixième','Le jeu des gages','Gardez votre téléphone près de vous. Vous comprendrez sur place.'],
-['Septième','Thé et douceurs','Chaque famille apporte une douceur à partager.']],
+['Septième','Thé et douceurs','Un thé à la menthe et quelques douceurs pour clore la nuit.']],
 lans=d.querySelectorAll('.lan'),tale=d.getElementById('tale'),litN=0,done7=false;
 function showTale(i){d.getElementById('lans').classList.remove('fresh');d.getElementById('touch').classList.add('done');var L=lans[i],fresh=!L.classList.contains('lit');if(fresh){L.classList.add('lit');litN++;var r=L.getBoundingClientRect();burst(r.left+r.width/2,r.bottom-34,24)}
   [].forEach.call(lans,function(x){x.classList.toggle('cur',x===L);x.setAttribute('aria-pressed',x===L)});
