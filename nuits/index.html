@@ -93,6 +93,7 @@ filter:drop-shadow(0 0 calc(8px + var(--p)*34px) rgba(255,205,120,calc(.4 + var(
 @keyframes bob{50%{transform:translateY(6px)}}
 #cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(255,236,180,.95),rgba(255,200,110,.5) 30%,transparent 68%);opacity:0;pointer-events:none;z-index:3}
 #cover.go::after{animation:flash 1.5s ease-out}@keyframes flash{12%{opacity:.9}100%{opacity:0}}
+#cover.full .tap .eyebrow{animation:bob 1s ease-in-out infinite}
 #cover.go .who,#cover.go .tap{opacity:0}#cover.go .stage{opacity:0;transform:translateY(40px) scale(.8);transition-delay:.25s}
 #cover.go .big{opacity:1;transform:none}
 #cover.open{opacity:0;pointer-events:none}
@@ -126,7 +127,7 @@ filter:drop-shadow(0 0 calc(8px + var(--p)*34px) rgba(255,205,120,calc(.4 + var(
     <div class="finger" aria-hidden="true"></div>
     <div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
-  <div class="tap"><span class="eyebrow">Frottez la lampe</span><small>du bout du doigt, et faites un vœu</small></div>
+  <div class="tap"><span class="eyebrow" id="tapA">Frottez la lampe</span><small id="tapB">du bout du doigt, et faites un vœu</small></div>
   <svg class="city" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M13.5 140V74h9V140ZM11.2 74C8.3 66.8 16.1 62.7 18 56.900000000000006C19.9 62.7 27.7 66.8 24.8 74ZM17.3 56.900000000000006v-9h1.4v9ZM33.0 140V96h26V140ZM34.8 96C29.9 87.3 42.9 82.3 46 75.2C49.1 82.3 62.1 87.3 57.2 96ZM45.2 75.2v-7h1.6v7ZM80.0 140V58h8V140ZM78.0 58C75.4 51.6 82.3 48.0 84 42.8C85.7 48.0 92.6 51.6 90.0 58ZM83.3 42.8v-9h1.4v9ZM101.0 140V88h34V140ZM103.4 88C96.9 76.6 113.9 70.0 118 60.8C122.1 70.0 139.1 76.6 132.6 88ZM117.2 60.8v-7h1.6v7ZM148.0 140V104h20V140ZM149.4 104C145.6 97.3 155.6 93.4 158 88.0C160.4 93.4 170.4 97.3 166.6 104ZM157.2 88.0v-7h1.6v7ZM173.0 140V70h54V140ZM175.2 70C164.2 48.5 193.0 36.1 200 18.700000000000003C207.0 36.1 235.8 48.5 224.8 70ZM199.2 18.700000000000003v-12h1.6v12ZM234.0 140V104h20V140ZM235.4 104C231.6 97.3 241.6 93.4 244 88.0C246.4 93.4 256.4 97.3 252.6 104ZM243.2 88.0v-7h1.6v7ZM265.0 140V88h34V140ZM267.4 88C260.9 76.6 277.9 70.0 282 60.8C286.1 70.0 303.1 76.6 296.6 88ZM281.2 60.8v-7h1.6v7ZM312.0 140V58h8V140ZM310.0 58C307.4 51.6 314.3 48.0 316 42.8C317.7 48.0 324.6 51.6 322.0 58ZM315.3 42.8v-9h1.4v9ZM341.0 140V96h26V140ZM342.8 96C337.9 87.3 350.9 82.3 354 75.2C357.1 82.3 370.1 87.3 365.2 96ZM353.2 75.2v-7h1.6v7ZM379.5 140V74h9V140ZM377.2 74C374.3 66.8 382.1 62.7 384 56.900000000000006C385.9 62.7 393.7 66.8 390.8 74ZM383.3 56.900000000000006v-9h1.4v9ZM0 140V118h400v22Z" fill="#02030a" stroke="#d4ae5c" stroke-opacity=".5" stroke-width=".8"/><g fill="#ffd98a" opacity=".85"><rect x="17" y="90" width="2.2" height="4.5" rx="1.1"/><rect x="17" y="104" width="2.2" height="4.5" rx="1.1"/><rect x="42" y="108" width="2.2" height="4.5" rx="1.1"/><rect x="50" y="108" width="2.2" height="4.5" rx="1.1"/><rect x="83" y="74" width="2.2" height="4.5" rx="1.1"/><rect x="83" y="92" width="2.2" height="4.5" rx="1.1"/><rect x="83" y="110" width="2.2" height="4.5" rx="1.1"/><rect x="110" y="100" width="2.2" height="4.5" rx="1.1"/><rect x="118" y="100" width="2.2" height="4.5" rx="1.1"/><rect x="126" y="100" width="2.2" height="4.5" rx="1.1"/><rect x="156" y="114" width="2.2" height="4.5" rx="1.1"/><rect x="188" y="88" width="2.2" height="4.5" rx="1.1"/><rect x="200" y="84" width="2.2" height="4.5" rx="1.1"/><rect x="212" y="88" width="2.2" height="4.5" rx="1.1"/><rect x="194" y="104" width="2.2" height="4.5" rx="1.1"/><rect x="206" y="104" width="2.2" height="4.5" rx="1.1"/><rect x="246" y="114" width="2.2" height="4.5" rx="1.1"/><rect x="274" y="100" width="2.2" height="4.5" rx="1.1"/><rect x="282" y="100" width="2.2" height="4.5" rx="1.1"/><rect x="290" y="100" width="2.2" height="4.5" rx="1.1"/><rect x="315" y="74" width="2.2" height="4.5" rx="1.1"/><rect x="315" y="92" width="2.2" height="4.5" rx="1.1"/><rect x="315" y="110" width="2.2" height="4.5" rx="1.1"/><rect x="350" y="108" width="2.2" height="4.5" rx="1.1"/><rect x="358" y="108" width="2.2" height="4.5" rx="1.1"/><rect x="383" y="90" width="2.2" height="4.5" rx="1.1"/><rect x="383" y="104" width="2.2" height="4.5" rx="1.1"/></g></svg>
   <div class="big" aria-hidden="true"><div class="once">Il était une fois…</div><div class="t shine">Les Mille<br>et Une Nuits</div><div class="nuit">d’Aqeel <span class="amp2">&amp;</span> Shaistah</div></div>
 </div>
@@ -462,7 +463,11 @@ var A=n1.textContent,B=n2.textContent;if(!reduce){n1.textContent='';n2.textConte
 var prog=0,opened=false,rubbing=false,lx=0,ly=0,pips=d.getElementById('pips').children,lastRub=0;
 function spout(){var r=seal.getBoundingClientRect();return [r.left+r.width*.94,r.top+r.height*.34]}
 function setProg(v){var before=Math.floor(prog*5);prog=Math.min(1,v);seal.style.setProperty('--p',prog);cover.style.setProperty('--p',prog);var now=Math.floor(prog*5);
-  for(var i=0;i<pips.length;i++)pips[i].className=i<now?'on':'';if(now>before)sfx('pip',now);if(prog>=1)openLamp()}
+  for(var i=0;i<pips.length;i++)pips[i].className=i<now?'on':'';if(now>before)sfx('pip',now);if(prog>=1)fullLamp()}
+/* iPhone ne laisse partir le son qu'au moment où le doigt se lève : la lampe s'ouvre donc quand on la relâche */
+var lampFull=false;function fullLamp(){if(lampFull||opened)return;lampFull=true;cover.classList.add('full');d.getElementById('tapA').textContent='Levez le doigt';d.getElementById('tapB').textContent='et votre vœu s’envole';setTimeout(function(){if(!opened)openLamp()},1500)}
+function wake(){if(!ac){audioStart();return}if(ac.state!=='running'){try{ac.resume()}catch(e){}}if(keep&&keep.paused){try{var q=keep.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}}
+function release(){wake();rubbing=false;seal.classList.remove('rub');if(lampFull&&!opened)openLamp()}
 function openLamp(){if(opened)return;opened=true;seal.classList.remove('rub');cover.classList.add('go');var sp=spout();plume={x:sp[0],y:sp[1],t:0};burst(sp[0],sp[1],120);genie(sp[0],sp[1]);sfx('open');musicGo();
   setTimeout(function(){cover.classList.add('open');d.body.classList.remove('locked')},reduce?0:3600);
   setTimeout(function(){cover.style.display='none'},reduce?50:4900);
@@ -474,8 +479,9 @@ function openGate(){if(gateOpen)return;gateOpen=true;gate.classList.add('open');
 seal.addEventListener('pointerdown',function(e){if(opened)return;audioStart();cover.classList.add('touched');rubbing=true;lx=e.clientX;ly=e.clientY;try{seal.setPointerCapture(e.pointerId)}catch(x){}seal.classList.add('rub');setProg(prog+.07);var sp=spout();puff(sp[0],sp[1],4,.9)});
 seal.addEventListener('pointermove',function(e){if(!rubbing||opened)return;var dd=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;if(dd<1)return;spark(e.clientX,e.clientY);var sp=spout();puff(sp[0],sp[1],1,.8+prog);
   var n=Date.now();if(n-lastRub>170){lastRub=n;sfx('rub')}setProg(prog+dd/(Math.min(innerWidth,520)*3.4))});
-function stopRub(){rubbing=false;seal.classList.remove('rub')}seal.addEventListener('pointerup',stopRub);seal.addEventListener('pointercancel',stopRub);
-seal.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();audioStart();setProg(1)}});
+function stopRub(){rubbing=false;seal.classList.remove('rub')}seal.addEventListener('pointerup',release);seal.addEventListener('touchend',release,{passive:true});seal.addEventListener('pointercancel',stopRub);
+['touchend','click'].forEach(function(ev){d.addEventListener(ev,function(){if(ac||opened){wake();if(opened)musicGo()}},true)});
+seal.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();wake();lampFull=true;openLamp()}});
 
 /* ---- les titres longs tiennent toujours sur une ligne, quelle que soit la police chargée ---- */
 function fit(){[].forEach.call(d.querySelectorAll('.title,#cover .t'),function(el){el.style.fontSize='';var P=el.parentElement,cs=getComputedStyle(P),room=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6,fs=parseFloat(getComputedStyle(el).fontSize),n=0;
