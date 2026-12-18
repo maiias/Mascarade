@@ -160,8 +160,17 @@ background:linear-gradient(100deg,var(--gold-lo) 0,var(--gold) 30%,#fff7d6 50%,v
 @keyframes swing{0%,100%{transform:rotate(-3.2deg)}50%{transform:rotate(3.2deg)}}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 
+/* Une page par écran : le défilement s'arrête au début de chaque page, pour que chaque animation soit vue en entier.
+   Une page plus haute que l'écran (parchemin déroulé, caverne et réponse) se parcourt librement avant de passer à la suivante. */
+html{scroll-snap-type:y mandatory}
+main{gap:0;padding-bottom:0}
+main>section{min-height:calc(var(--vh)*100);box-sizing:border-box;padding:calc(var(--vh)*5) 0;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+#date,#lieu{justify-content:flex-start}
+main>footer{scroll-snap-align:end;padding:30px 0 76px}
+.touch{align-self:center}
+
 /* 1. Les portes du palais */
-#invitation{min-height:calc(var(--vh)*100 - 20px);margin-top:10px;display:flex}
+#invitation{padding:10px 0;flex-direction:row}
 .gate{position:relative;flex:1;display:flex;border:1.5px solid var(--gold);border-radius:50% 50% 10px 10px/27% 27% 10px 10px;padding:9px;box-shadow:0 0 0 1px #3d2c0b,0 0 70px rgba(212,174,92,.16)}
 .gate .in{position:relative;flex:1;overflow:hidden;border:1px solid rgba(212,174,92,.55);border-radius:50% 50% 6px 6px/26.4% 26.4% 6px 6px;perspective:1500px;
 background:radial-gradient(90% 46% at 50% 30%,rgba(255,196,104,.24),transparent 72%),var(--geo) center/46px,#0c0a0f;display:flex}
@@ -302,6 +311,20 @@ background:linear-gradient(140deg,#7a5a1c 0,#fff3c9 18%,#c79a3e 36%,#fff7d6 52%,
 
 footer{text-align:center;color:var(--mute);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:10px}
 footer .sig{font-family:var(--script);font-size:46px;line-height:1.25;padding:0 .2em}
+
+/* pages compactes : chacune tient sur un écran de téléphone */
+main>section{padding:calc(var(--vh)*3.5) 0}
+h2{font-size:min(clamp(42px,12.5vw,58px),calc(var(--vh)*6.6))}
+.orn{margin-bottom:8px}
+.lans{margin-top:14px}.lan::before{height:calc(var(--h)*.62)}
+.touch{margin-top:10px;padding:7px 16px}
+.tale{margin-top:12px;min-height:calc(var(--vh)*22);padding:18px 16px 16px;border-radius:60px 60px 14px 14px}
+.tale h3{font-size:min(42px,calc(var(--vh)*5.6))}
+.lcount{margin-top:8px}#programme{padding:calc(var(--vh)*2) 0}
+/* la caverne tient sur un écran, la réponse sur le suivant */
+#lieu{min-height:0;padding-bottom:0}
+#lieu .cave{height:calc(var(--vh)*42);min-height:250px}
+.rsvp{min-height:calc(var(--vh)*100);box-sizing:border-box;justify-content:center;gap:12px;padding:calc(var(--vh)*3) 4px;scroll-snap-align:start;scroll-snap-stop:always}
 </style>
 
 <section id="invitation">
@@ -375,7 +398,7 @@ footer .sig{font-family:var(--script);font-size:46px;line-height:1.25;padding:0 
 
 <section id="lieu">
   <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6.1 8.2 10.1-1.4-1.4 10.1L47 26l-8.2 6.1 1.4 10.1-10.1-1.4L24 49l-6.1-8.2-10.1 1.4 1.4-10.1L1 26l8.2-6.1L7.8 9.8l10.1 1.4z" transform="translate(0 -2)"/></svg><i></i></div>
-  <div class="eyebrow">Le lieu et votre réponse</div>
+  <div class="eyebrow">Le lieu</div>
   <h2>Sésame, ouvre-toi</h2>
   <p class="where" id="whereTxt">Une pierre ferme la caverne. Touchez le sceau doré : elle roulera et dévoilera le lieu de la soirée.</p>
   <div class="cave" id="cave">
@@ -385,6 +408,8 @@ footer .sig{font-family:var(--script);font-size:46px;line-height:1.25;padding:0 
     <div class="say" aria-hidden="true">Touchez le sceau</div>
   </div>
   <div class="rsvp" id="reponse">
+    <div class="eyebrow">Votre réponse</div>
+    <h2>Serez-vous des nôtres ?</h2>
     <p class="by">Merci de confirmer avant le 26 décembre</p>
     <div class="nb" role="group" aria-label="Nombre de personnes"><span>Nous serons</span>
       <div class="step"><button type="button" id="minus" aria-label="Une personne de moins">−</button><b id="nb" aria-live="polite">2</b><button type="button" id="plus" aria-label="Une personne de plus">+</button></div>
