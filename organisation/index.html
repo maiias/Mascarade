@@ -157,7 +157,7 @@ var FAM=[['fazul','Mr & Mme Abdool Rashid Fazul',2],['nassirah','Mme Nassirah Fa
 var POSTES=[['rizkima','Repas : poulet beurre blanc, riz persillé, salade (53 pers.)',14000],['piecemontee','Pièce montée de Shariza',4000],['entrees','Cocktail : bouchées maison, poulet, sauces',3500],['tente','Tente 12 × 3,5 m et 3 plywood',3500],
 ['kits','Kits invités',2500],['boissons','Boissons du bar',2000],['aides','Deux aides',2000],['deco','Nappes, déco, jetable doré',1400],['trophees','Trophées ou diplômes',500]];
 var TACHES=[['Du 14 au 20 décembre',[['t01','Réserver la tente de 12 × 3,5 m et 3 plywood'],['t02','Demander à Shariza le prix de la pièce montée'],['t03','Confirmer avec Zohra le prix, les portions et l’heure de livraison'],['t04','Envoyer les 23 invitations par WhatsApp'],['t05','Corriger les noms des familles sur la carte'],['t06','Prévoir le thé et les douceurs de fin de soirée'],['t07','Acheter lanternes, bougies et tissus pour le décor oriental'],['t08','Photographier l’angle où la tente rejoint la bâche']]],
-['Du 21 au 27 décembre',[['t09','Acheter sachets, étiquettes et douceurs des kits'],['t10','Rédiger les mots personnalisés et les cartes conseil'],['t11','Choisir un titre de trophée par famille'],['t12','Écrire la liste des gages, aînés et jeunes'],['t13','Engager les deux aides et fixer leur tarif'],['t14','Trouver un micro pour Zafir'],['t15','Le 26 : relancer les familles sans réponse']]],
+['Du 21 au 27 décembre',[['t09','Acheter sachets, étiquettes et douceurs des kits'],['t10','Rédiger les mots personnalisés et les cartes conseil'],['t11','Choisir un titre de trophée par famille'],['t12','Écrire la liste des gages, aînés et jeunes'],['t13','Engager les deux aides et fixer leur tarif'],['t14','Trouver un micro pour Zafir'],['t15','Le 24 : relancer les familles sans réponse (bouton « Relancer » de leur carte)']]],
 ['Du 28 décembre au 3 janvier',[['t16','Préparer et congeler les samoussas'],['t17','Préparer et congeler les steaks des mini burgers'],['t18','Imprimer étiquettes, mots, diplômes et plan de table'],['t19','Assembler les 53 kits'],['t20','Acheter boissons, nappes et jetable doré'],['t21','Donner son fil conducteur à Zafir'],['t22','Reconfirmer tente, Zohra, Shariza et les aides']]],
 ['Lundi 4 et mardi 5 janvier',[['t23','Faire monter la tente'],['t24','Installer la table en L et les nappes'],['t25','Tester le micro et la musique'],['t26','Acheter le poulet, les pains et la glace']]],
 ['Mercredi 6 janvier, le jour J',[['t27','Matin : décor de table, kits à chaque place, bar monté'],['t28','14 h : cuisson des samoussas et des mini burgers'],['t29','16 h : arrivée des deux aides, de Shamimah et de Hannah'],['t30','17 h : livraison du repas et de la pièce montée']]]];
@@ -182,8 +182,9 @@ function save(coll,id,obj){obj.maj=new Date().toISOString();
 
 /* invités */
 function msg(f){if(f[0]==='aqeel')return 'Assalamou Alaikoum Aqeel & Shaistah,\n\nUne soirée se prépare en votre honneur : Les Mille et Une Nuits, le mercredi 6 janvier 2027.\n\nVotre invitation :\n'+BASE+f[0]+'\n\nMushiirah & Abdoullah';return 'Assalamou Alaikoum,\n\n'+f[1]+', vous êtes invités aux Mille et Une Nuits, un dîner oriental en l’honneur d’Aqeel & Shaistah, le mercredi 6 janvier 2027.\n\nVotre invitation personnelle :\n'+BASE+f[0]+'\n\nMushiirah & Abdoullah'}
+function relance(f){return 'Assalamou Alaikoum,\n\nUn petit rappel pour Les Mille et Une Nuits, le mercredi 6 janvier 2027. Nous préparons les places et aimerions savoir si vous serez des nôtres. Merci de nous répondre avant le 26 décembre.\n\nVotre invitation :\n'+BASE+f[0]+'\n\nMushiirah & Abdoullah'}
 function setS(k,st,nb){S[k].status=st;if(nb!=null)S[k].nb=nb;paintS(k);totals();save('suivi',k,{status:S[k].status,nb:S[k].nb})}
-function paintS(k){var r=rows[k],s=S[k];r.row.dataset.s=s.status;r.pill.textContent=s.status==='confirmee'?'Confirmée · '+s.nb+' pers.':LAB[s.status];r.nb.textContent=s.nb}
+function paintS(k){var r=rows[k],s=S[k];r.row.dataset.s=s.status;r.pill.textContent=s.status==='confirmee'?'Confirmée · '+s.nb+' pers.':LAB[s.status];r.nb.textContent=s.nb;var rl=s.status==='envoyee';r.send.textContent=rl?'Relancer par WhatsApp':'Envoyer par WhatsApp';r.send.href='https://wa.me/?text='+encodeURIComponent(rl?relance(r.f):msg(r.f))}
 FAM.forEach(function(f){var k=f[0],row=el('article','card row'),top=el('div','top'),left=el('div'),pill=el('span','pill');
   left.appendChild(el('div','nm',f[1]));left.appendChild(el('div','exp',f[2]+' personnes attendues'));top.appendChild(left);top.appendChild(pill);row.appendChild(top);
   var a1=el('div','acts'),send=el('a','btn primary','Envoyer par WhatsApp');send.href='https://wa.me/?text='+encodeURIComponent(msg(f));
@@ -200,7 +201,7 @@ FAM.forEach(function(f){var k=f[0],row=el('article','card row'),top=el('div','to
   var ok=el('button',null,'A confirmé'),no=el('button',null,'Ne vient pas'),rz=el('button','ghost','Remettre à zéro');ok.type=no.type=rz.type='button';
   ok.addEventListener('click',function(){setS(k,'confirmee')});no.addEventListener('click',function(){setS(k,'declinee')});rz.addEventListener('click',function(){setS(k,'a-envoyer',f[2])});
   a2.appendChild(st);a2.appendChild(ok);a2.appendChild(no);a2.appendChild(rz);row.appendChild(a2);
-  $('list').appendChild(row);rows[k]={row:row,pill:pill,nb:nb};paintS(k)});
+  $('list').appendChild(row);rows[k]={row:row,pill:pill,nb:nb,send:send,f:f};paintS(k)});
 function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,' ').replace(/\s+/g,' ')}
 $('saveReply').addEventListener('click',function(){var out=$('pasteMsg'),t=norm($('reply').value),hit=null,best=0;
   if(!t.trim()){out.textContent='Collez d’abord le message reçu.';return}
