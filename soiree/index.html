@@ -66,6 +66,18 @@ button,input{font:inherit;color:inherit}
 .prog b{font-weight:500;font-size:19px;color:var(--ivory)}.prog small{display:block;font-size:15.5px;color:var(--mute);line-height:1.35}
 .soon{font-style:italic;text-align:center;color:var(--mute);font-size:16px}
 .net{font-family:var(--caps);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--mute)}
+.wish{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.skyw{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;min-height:20px;width:100%}
+.lt{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;animation:flot 5s ease-in-out infinite}
+.lt:nth-child(odd){animation-duration:6.2s;animation-delay:-2s}.lt:nth-child(3n){animation-duration:7s;animation-delay:-4s}
+.lt i{display:block;width:24px;height:32px;border-radius:9px 9px 6px 6px;background:radial-gradient(circle at 50% 62%,#fff7d6 0,#f3c66a 42%,#b9772a 100%);box-shadow:0 0 16px rgba(255,196,96,.85),0 0 34px rgba(255,170,60,.35);position:relative}
+.lt i::before{content:"";position:absolute;left:5px;right:5px;top:-4px;height:4px;border-radius:2px;background:#7a5a22}
+.lt span{font-family:var(--caps);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-hi);text-align:center;line-height:1.3}
+.lt.mine i{box-shadow:0 0 20px #fff3c9,0 0 44px rgba(255,205,120,.8)}
+@keyframes flot{50%{transform:translateY(-7px)}}
+.wish textarea{width:100%;min-height:130px;border:1.5px solid var(--gold);border-radius:16px;background:#0d0b10;color:var(--ivory);font:inherit;font-size:19px;padding:14px 16px;resize:vertical}
+.wish textarea::placeholder{color:var(--mute);font-style:italic}
+.small{font-size:15.5px;color:var(--mute);line-height:1.4}
 </style>
 </head>
 <body>
@@ -121,6 +133,21 @@ button,input{font:inherit;color:inherit}
 
   <div class="count" aria-live="polite"><b id="nIn">–</b><span id="nInL">invités sont arrivés</span></div>
 
+  <div class="frame wish" id="wish">
+    <div class="eyebrow">Le ciel des vœux</div>
+    <h2>Un vœu pour les mariés</h2>
+    <p class="small" id="wCount" aria-live="polite"></p>
+    <div class="skyw" id="skyw" aria-label="Lanternes déjà lâchées"></div>
+    <div id="wForm" style="display:flex;flex-direction:column;gap:12px;width:100%">
+      <p>Écrivez un vœu pour Aqeel et Shaistah. Tout le monde verra votre lanterne et votre prénom. Seuls les mariés liront vos mots.</p>
+      <label class="eyebrow" for="wText">Votre vœu</label>
+      <textarea id="wText" maxlength="400" placeholder="Que votre maison soit toujours pleine de…"></textarea>
+      <button class="btn fill" id="wSend" type="button">Lâcher ma lanterne</button>
+      <p class="small" id="wErr" role="alert" hidden></p>
+    </div>
+    <p id="wDone" hidden>Votre lanterne s’est envolée. Les mariés liront votre vœu pendant la soirée.</p>
+  </div>
+
   <div class="frame">
     <div class="eyebrow">La soirée en sept contes</div>
     <ol class="prog">
@@ -150,7 +177,7 @@ var G=[['g01','Mushiirah Adam','H'],['g02','Abdoullah Adam','H'],['g03','Ayaan A
 ['g27','Hannah Alladutt','J'],['g28','Suhayl Ruhomaully','J'],['g29','Hayat Yadally','A'],['g30','Parwin Yadally','A'],['g31','Abeda Noorah','A'],['g32','Azim Noorah','A'],['g33','Housna Noorah','A'],['g34','Wassim Noorah','J'],['g35','Samiiah KD','J'],
 ['g36','Waffiq Noorah','J'],['g37','Farhanah','J'],['g38','Shadia Toorab','A'],['g39','Noorani Toorab','A'],['g40','Suhayl Toorab','J'],['g41','Suleiman Bassawon','A'],['g42','Firdaus Bassawon','A'],['g43','Zapheer Bassawon','J'],['g44','Rabiya Bassawon','J'],
 ['g45','Yasine Badourkhan','A'],['g46','Shaeen Badourkhan','A'],['g47','Widaad Badourkhan','J'],['g48','Zaky Badourkhan','J'],['g49','Nadeem Cassim','J'],['g50','Shabnam Cassim','J'],['g51','Liana Cassim','J'],['g52','Izyaan Cassim','J'],['g53','Nassirah Fazul','A']];
-var ZONE={H:['Avec vos hôtes','Au bout de la table des aînés, à côté de Mushiirah et Abdoullah.'],X:['L’angle des mariés','À l’angle de la table en L, autour d’Aqeel et Shaistah.'],
+var ZONE={H:['La place des hôtes','Au bout de la table des aînés.'],X:['L’angle des mariés','À l’angle de la table en L, autour d’Aqeel et Shaistah.'],
 A:['La table des aînés','Sous la bâche, le long de la grande table.'],J:['La table des jeunes','Sous la tente, le long de la grande table.']};
 function $(i){return d.getElementById(i)}
 function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
@@ -180,7 +207,27 @@ var pub={},es=null;
 function setAt(path,data,patch){var keys=path.split('/').filter(Boolean);if(!keys.length){if(patch)Object.keys(data||{}).forEach(function(k){if(data[k]===null)delete pub[k];else pub[k]=data[k]});else pub=data||{};return}
   var o=pub;for(var i=0;i<keys.length-1;i++){if(typeof o[keys[i]]!=='object'||o[keys[i]]===null)o[keys[i]]={};o=o[keys[i]]}var last=keys[keys.length-1];
   if(patch){if(typeof o[last]!=='object'||o[last]===null)o[last]={};Object.keys(data||{}).forEach(function(k){if(data[k]===null)delete o[last][k];else o[last][k]=data[k]})}else if(data===null)delete o[last];else o[last]=data}
-function count(){var n=Object.keys(pub.ins||{}).length;$('nIn').textContent=n;$('nInL').textContent=n>1?'invités sont arrivés':n===1?'invité est arrivé':'invité pour l’instant'}
+var PUBK={"kty":"EC","crv":"P-256","x":"6R0AA-RqvkQYyXiVzFgsGxQ-62h90NO4vQ_o84jXTcY","y":"1U70q9FY-QU5LuPj9b0I6OoIfPp-KrPE-tXqvHCYd30"};
+function b64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function first(n){return n.indexOf('Abdool Rashid')===0?'Abdool Rashid':n.split(' ')[0]}
+/* le vœu est chiffré sur le téléphone avec la clé publique des mariés : la base ne contient que du texte illisible */
+function seal(text){var S=crypto.subtle,eph;return Promise.all([S.importKey('jwk',PUBK,{name:'ECDH',namedCurve:'P-256'},false,[]),S.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits'])])
+  .then(function(r){eph=r[1];return S.deriveBits({name:'ECDH',public:r[0]},eph.privateKey,256)}).then(function(bits){return S.digest('SHA-256',bits)})
+  .then(function(h){return S.importKey('raw',h,'AES-GCM',false,['encrypt'])}).then(function(key){var iv=crypto.getRandomValues(new Uint8Array(12));
+    return Promise.all([S.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(text)),S.exportKey('raw',eph.publicKey),iv])})
+  .then(function(r){return {e:b64(r[1]),i:b64(r[2]),c:b64(r[0])}})}
+function wishes(){var lan=pub.lan||{},ids=Object.keys(lan).sort(function(a,b){return (lan[a].t||0)-(lan[b].t||0)}),box=$('skyw');box.textContent='';
+  ids.forEach(function(id){var g=G.filter(function(x){return x[0]===id})[0];if(!g)return;var w=d.createElement('div'),i=d.createElement('i'),s=d.createElement('span');w.className='lt'+(me&&me[0]===id?' mine':'');s.textContent=first(g[1]);w.appendChild(i);w.appendChild(s);box.appendChild(w)});
+  $('wCount').textContent=ids.length>1?ids.length+' lanternes dans le ciel':ids.length===1?'Une lanterne dans le ciel':'Le ciel attend sa première lanterne';
+  var done=!!(me&&lan[me[0]]);$('wForm').hidden=done;$('wForm').style.display=done?'none':'flex';$('wDone').hidden=!done}
+$('wSend').addEventListener('click',function(){var t=$('wText').value.trim(),err=$('wErr'),btn=$('wSend');err.hidden=true;
+  if(t.length<3){err.textContent='Écrivez quelques mots avant de lâcher la lanterne.';err.hidden=false;return}
+  btn.disabled=true;btn.textContent='La lanterne s’élève…';
+  seal(t).then(function(v){return put('v/'+me[0],v)}).then(function(){return put('pub/lan/'+me[0],{t:TS})})
+  .then(function(){if(!pub.lan)pub.lan={};if(!pub.lan[me[0]])pub.lan[me[0]]={t:Date.now()};$('wText').value='';wishes()})
+  .catch(function(e){err.textContent=String(e.message)==='401'?'Un vœu a déjà été envoyé à ce nom. Demandez à Abdoullah s’il faut le remplacer.':'L’envoi n’a pas abouti. Vérifiez la connexion et réessayez.';err.hidden=false})
+  .then(function(){btn.disabled=false;btn.textContent='Lâcher ma lanterne'})});
+function count(){wishes();var n=Object.keys(pub.ins||{}).length;$('nIn').textContent=n;$('nInL').textContent=n>1?'invités sont arrivés':n===1?'invité est arrivé':'invité pour l’instant'}
 function listen(){if(es)es.close();try{es=new EventSource(DB+'pub.json')}catch(e){$('net').textContent='Hors ligne';return}
   function on(patch){return function(ev){try{var m=JSON.parse(ev.data);setAt(m.path,m.data,patch);$('net').textContent='En direct';count()}catch(e){}}}
   es.addEventListener('put',on(false));es.addEventListener('patch',on(true));
