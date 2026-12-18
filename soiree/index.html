@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Mille et Une Nuits · La soirée</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050406">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="1001 Nuits">
+<link rel="apple-touch-icon" href="../organisation/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Application de la soirée : même nuit noire et or que la carte d'invitation. Étape 1 : l'arrivée et le passeport. */
+:root{--night:#050406;--ink:#0d0b10;--gold:#d4ae5c;--gold-hi:#f6e4a6;--gold-lo:#9c7630;--ivory:#efe6d2;--mute:#9b9080;
+--caps:"Cinzel","Trajan Pro",Georgia,serif;--display:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;
+--geo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23d4ae5c' stroke-opacity='.14'%3E%3Crect x='13' y='13' width='22' height='22'/%3E%3Cpath d='M24 8.4L39.6 24 24 39.6 8.4 24z'/%3E%3Cpath d='M0 24h8.4M39.6 24H48M24 0v8.4M24 39.6V48'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 46% at 50% 0,#191420 0,#0a090d 58%,#050406 100%) fixed,#050406;color:var(--ivory);font-family:var(--display);font-size:18px;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 18px 60px;display:flex;flex-direction:column;gap:22px;position:relative;z-index:1}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.eyebrow{font-family:var(--caps);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);text-align:center}
+h1,h2{font-family:var(--script);font-weight:400;margin:0;text-align:center;line-height:1.15;letter-spacing:0;padding:0 .15em;
+background:linear-gradient(100deg,var(--gold-lo) 0,var(--gold) 30%,#fff7d6 50%,var(--gold) 70%,var(--gold-lo) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
+h1{font-size:clamp(46px,13.5vw,62px)}h2{font-size:clamp(34px,10vw,44px)}
+@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
+p{margin:0}.center{text-align:center}.mute{color:var(--mute)}
+.frame{border:1.5px solid var(--gold);border-radius:22px;box-shadow:inset 0 0 0 1px #3d2c0b,0 18px 40px rgba(0,0,0,.55);background:var(--geo) center/46px,linear-gradient(170deg,#1c1721,#0b090d);padding:22px 18px}
+.arch{border-radius:50% 50% 22px 22px/90px 90px 22px 22px;padding-top:46px}
+button,input{font:inherit;color:inherit}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-family:var(--caps);font-size:13px;letter-spacing:.22em;text-transform:uppercase;border-radius:40px;padding:16px 22px;border:1px solid var(--gold);background:transparent;color:var(--gold-hi);cursor:pointer;text-decoration:none}
+.btn.fill{background:linear-gradient(180deg,#f6e4a6,#d4ae5c 55%,#a8822f);color:#221806;border-color:transparent;font-weight:600}
+.link{background:none;border:0;padding:8px;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;align-self:center}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* choisir son nom */
+.search{width:100%;border:1.5px solid var(--gold);border-radius:40px;background:#0d0b10;padding:15px 22px;font-size:19px;color:var(--ivory)}
+.search::placeholder{color:var(--mute);font-style:italic}
+.names{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.names li{border-bottom:1px solid rgba(212,174,92,.22)}
+.names button{width:100%;text-align:left;background:none;border:0;padding:15px 6px;font-size:20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.names button span{font-family:var(--caps);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.names button:active{background:rgba(212,174,92,.12)}
+.confirm{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.confirm b{font-family:var(--script);font-weight:400;font-size:clamp(40px,12vw,54px);line-height:1.1;color:var(--gold-hi)}
+
+/* passeport */
+.hello{font-style:italic;text-align:center;color:var(--ivory);font-size:20px}
+.zone{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.zone b{font-family:var(--caps);font-weight:600;font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi)}
+.plan{width:100%;height:auto;margin-top:8px}
+.plan .z{fill:#151118;stroke:rgba(212,174,92,.45);stroke-width:1.5;transition:fill .6s}
+.plan .z.me{fill:#e9c979;stroke:#fff7d6;filter:drop-shadow(0 0 12px rgba(255,205,120,.9));animation:moi 2.2s ease-in-out infinite}
+@keyframes moi{50%{fill:#fff3c9}}
+.plan text{font-family:var(--caps);font-size:9.5px;letter-spacing:.14em;fill:var(--mute);text-transform:uppercase}
+.plan text.me{fill:var(--gold-hi)}
+.count{font-family:var(--caps);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center}
+.count b{font-size:26px;font-weight:400;color:var(--gold-hi);letter-spacing:0;display:block;line-height:1.2}
+.prog{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+.prog li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline}
+.prog i{font-family:var(--caps);font-style:normal;font-size:12px;letter-spacing:.1em;color:var(--gold);text-align:right}
+.prog b{font-weight:500;font-size:19px;color:var(--ivory)}.prog small{display:block;font-size:15.5px;color:var(--mute);line-height:1.35}
+.soon{font-style:italic;text-align:center;color:var(--mute);font-size:16px}
+.net{font-family:var(--caps);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+
+<!-- 1. Qui êtes-vous ? -->
+<section id="pick" hidden>
+  <div class="eyebrow">Bienvenue au palais</div>
+  <h1>Les Mille<br>et Une Nuits</h1>
+  <p class="center" style="margin:14px 0 18px">Touchez votre nom pour recevoir votre passeport de la soirée.</p>
+  <label class="eyebrow" for="q" style="display:block;margin-bottom:10px">Qui êtes-vous ?</label>
+  <input class="search" id="q" type="search" autocomplete="off" autocapitalize="words" placeholder="Tapez votre prénom…">
+  <ul class="names" id="names" aria-label="Invités"></ul>
+  <p class="center mute" id="none" hidden style="margin-top:18px">Aucun nom ne correspond. Demandez à Mushiirah ou Abdoullah.</p>
+</section>
+
+<!-- 2. C'est bien vous ? -->
+<section id="sure" hidden>
+  <div class="frame arch confirm">
+    <div class="eyebrow">C’est bien vous ?</div>
+    <b id="sureName"></b>
+    <button class="btn fill" id="yes" type="button">Oui, c’est moi</button>
+    <button class="link" id="no" type="button">Non, revenir à la liste</button>
+  </div>
+</section>
+
+<!-- 3. Le passeport -->
+<section id="pass" hidden style="display:flex;flex-direction:column;gap:22px">
+  <div>
+    <div class="eyebrow">Votre passeport</div>
+    <h1 id="who"></h1>
+    <p class="hello">Bienvenue aux Mille et Une Nuits d’Aqeel &amp; Shaistah.</p>
+  </div>
+
+  <div class="frame arch zone">
+    <div class="eyebrow">Votre place</div>
+    <b id="zName"></b>
+    <p id="zText"></p>
+    <svg class="plan" viewBox="0 0 320 250" role="img" aria-labelledby="planT">
+      <title id="planT">Plan de la table en L</title>
+      <rect class="z" data-z="H" x="10" y="26" width="40" height="46" rx="6"/>
+      <rect class="z" data-z="A" x="54" y="26" width="198" height="46" rx="6"/>
+      <rect class="z" data-z="X" x="256" y="26" width="54" height="46" rx="6"/>
+      <rect class="z" data-z="J" x="264" y="76" width="46" height="164" rx="6"/>
+      <text data-z="H" x="30" y="16" text-anchor="middle">Hôtes</text>
+      <text data-z="A" x="153" y="16" text-anchor="middle">Table des aînés · sous la bâche</text>
+      <text data-z="X" x="283" y="16" text-anchor="middle">Mariés</text>
+      <text data-z="J" x="252" y="162" text-anchor="end">Table des jeunes</text>
+      <text data-z="J" x="252" y="176" text-anchor="end">sous la tente</text>
+    </svg>
+  </div>
+
+  <div class="count" aria-live="polite"><b id="nIn">–</b><span id="nInL">invités sont arrivés</span></div>
+
+  <div class="frame">
+    <div class="eyebrow">La soirée en sept contes</div>
+    <ol class="prog">
+      <li><i>I</i><div><b>L’arrivée au palais</b></div></li>
+      <li><i>II</i><div><b>Le cocktail</b></div></li>
+      <li><i>III</i><div><b>Le buffet</b><small>Le buffet sera ouvert.</small></div></li>
+      <li><i>IV</i><div><b>Les mariés</b></div></li>
+      <li><i>V</i><div><b>La surprise des photos</b></div></li>
+      <li><i>VI</i><div><b>Le jeu des gages</b><small>Gardez ce téléphone près de vous.</small></div></li>
+      <li><i>VII</i><div><b>Thé et douceurs</b><small>Un thé à la menthe et quelques douceurs pour clore la nuit.</small></div></li>
+    </ol>
+  </div>
+
+  <p class="soon">D’autres surprises s’ouvriront sur cette page pendant la soirée. Gardez-la ouverte.</p>
+  <p class="net" id="net">Connexion…</p>
+  <button class="link" id="change" type="button">Ce n’est pas moi</button>
+</section>
+
+</main>
+<script>
+(function(){
+var d=document,DB='https://mille-et-une-nuits-c141a-default-rtdb.asia-southeast1.firebasedatabase.app/',TS={'.sv':'timestamp'};
+/* les 53 invités : identifiant, nom, zone (H hôtes, X angle des mariés, A aînés, J jeunes) */
+var G=[['g01','Mushiirah Adam','H'],['g02','Abdoullah Adam','H'],['g03','Ayaan Adam','H'],['g04','Aqeel','X'],['g05','Shaistah','X'],['g06','Noorina Auckbaraullee','X'],['g07','Yassin Auckbaraullee','X'],['g08','Aymaan Auckbaraullee','X'],
+['g09','Reaz Imambaccus','X'],['g10','Waheeda Imambaccus','X'],['g11','Ijaaz Imambaccus','X'],['g12','Mehreen Imambaccus','X'],['g13','Abdool Rashid Fazul','A'],['g14','Nazma Fazul','A'],['g15','Goolam Cassim','A'],['g16','Rosida Cassim','A'],['g17','Moshin Cassim','J'],
+['g18','Fazila Nuthoo','A'],['g19','Haashim Nuthoo','J'],['g20','Hayati Nuthoo','J'],['g21','Shajedah Hobass','A'],['g22','Shamimah Hobass','A'],['g23','Mehaad Baichoo','A'],['g24','Raamiz Alladutt','J'],['g25','Shakeel Hobass','J'],['g26','Ishaaq Hobass','J'],
+['g27','Hannah Alladutt','J'],['g28','Suhayl Ruhomaully','J'],['g29','Hayat Yadally','A'],['g30','Parwin Yadally','A'],['g31','Abeda Noorah','A'],['g32','Azim Noorah','A'],['g33','Housna Noorah','A'],['g34','Wassim Noorah','J'],['g35','Samiiah KD','J'],
+['g36','Waffiq Noorah','J'],['g37','Farhanah','J'],['g38','Shadia Toorab','A'],['g39','Noorani Toorab','A'],['g40','Suhayl Toorab','J'],['g41','Suleiman Bassawon','A'],['g42','Firdaus Bassawon','A'],['g43','Zapheer Bassawon','J'],['g44','Rabiya Bassawon','J'],
+['g45','Yasine Badourkhan','A'],['g46','Shaeen Badourkhan','A'],['g47','Widaad Badourkhan','J'],['g48','Zaky Badourkhan','J'],['g49','Nadeem Cassim','J'],['g50','Shabnam Cassim','J'],['g51','Liana Cassim','J'],['g52','Izyaan Cassim','J'],['g53','Nassirah Fazul','A']];
+var ZONE={H:['Avec vos hôtes','Au bout de la table des aînés, à côté de Mushiirah et Abdoullah.'],X:['L’angle des mariés','À l’angle de la table en L, autour d’Aqeel et Shaistah.'],
+A:['La table des aînés','Sous la bâche, le long de la grande table.'],J:['La table des jeunes','Sous la tente, le long de la grande table.']};
+function $(i){return d.getElementById(i)}
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function show(id){['pick','sure','pass'].forEach(function(s){$(s).hidden=s!==id});scrollTo(0,0)}
+var me=null,cand=null;
+try{var saved=localStorage.getItem('nuits-moi');me=G.filter(function(g){return g[0]===saved})[0]||null}catch(e){}
+
+/* liste des noms, filtrée par ce qu'on tape */
+var sorted=G.slice().sort(function(a,b){return a[1].localeCompare(b[1],'fr')});
+function list(){var q=norm($('q').value.trim()),ul=$('names'),n=0;ul.textContent='';
+  sorted.forEach(function(g){if(q&&norm(g[1]).indexOf(q)<0)return;n++;var li=d.createElement('li'),b=d.createElement('button'),s=d.createElement('span');b.type='button';b.textContent=g[1];s.textContent='Choisir';b.appendChild(s);
+    b.addEventListener('click',function(){cand=g;$('sureName').textContent=g[1];show('sure')});li.appendChild(b);ul.appendChild(li)});
+  $('none').hidden=n>0}
+$('q').addEventListener('input',list);list();
+$('no').addEventListener('click',function(){show('pick')});
+$('yes').addEventListener('click',function(){me=cand;try{localStorage.setItem('nuits-moi',me[0])}catch(e){}passport();arrive()});
+$('change').addEventListener('click',function(){me=null;try{localStorage.removeItem('nuits-moi')}catch(e){}$('q').value='';list();show('pick')});
+
+/* le passeport */
+function passport(){$('who').textContent=me[1].split(' ')[0]==='Abdool'?'Abdool Rashid':me[1].split(' ')[0];var z=ZONE[me[2]];$('zName').textContent=z[0];$('zText').textContent=z[1];
+  [].forEach.call(d.querySelectorAll('.plan [data-z]'),function(el){el.classList.toggle('me',el.dataset.z===me[2])});show('pass');count()}
+
+/* base temps réel : une écriture pour signaler l'arrivée, un seul flux pour tout suivre */
+function put(path,body){return fetch(DB+path+'.json',{method:'PUT',body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status)})}
+function arrive(){if(!me)return;put('pub/ins/'+me[0],{t:TS}).catch(function(){setTimeout(arrive,6000)})}
+var pub={},es=null;
+function setAt(path,data,patch){var keys=path.split('/').filter(Boolean);if(!keys.length){if(patch)Object.keys(data||{}).forEach(function(k){if(data[k]===null)delete pub[k];else pub[k]=data[k]});else pub=data||{};return}
+  var o=pub;for(var i=0;i<keys.length-1;i++){if(typeof o[keys[i]]!=='object'||o[keys[i]]===null)o[keys[i]]={};o=o[keys[i]]}var last=keys[keys.length-1];
+  if(patch){if(typeof o[last]!=='object'||o[last]===null)o[last]={};Object.keys(data||{}).forEach(function(k){if(data[k]===null)delete o[last][k];else o[last][k]=data[k]})}else if(data===null)delete o[last];else o[last]=data}
+function count(){var n=Object.keys(pub.ins||{}).length;$('nIn').textContent=n;$('nInL').textContent=n>1?'invités sont arrivés':n===1?'invité est arrivé':'invité pour l’instant'}
+function listen(){if(es)es.close();try{es=new EventSource(DB+'pub.json')}catch(e){$('net').textContent='Hors ligne';return}
+  function on(patch){return function(ev){try{var m=JSON.parse(ev.data);setAt(m.path,m.data,patch);$('net').textContent='En direct';count()}catch(e){}}}
+  es.addEventListener('put',on(false));es.addEventListener('patch',on(true));
+  es.onerror=function(){$('net').textContent='Reconnexion…'}}
+d.addEventListener('visibilitychange',function(){if(!d.hidden&&(!es||es.readyState===2))listen()});
+listen();
+if(me){passport();arrive()}else show('pick');
+
+/* ciel étoilé discret */
+(function(){var c=$('sky'),x=c.getContext('2d'),W,H,st=[],dpr=Math.min(2,devicePixelRatio||1),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
+  for(var i=0;i<70;i++)st.push([Math.random(),Math.random(),.4+Math.random()*1.3,Math.random()*6.3]);
+  function draw(t){x.clearRect(0,0,W,H);for(var i=0;i<st.length;i++){var s=st[i];x.globalAlpha=still?.5:.15+.7*(.5+.5*Math.sin(t/700+s[3]*5));x.fillStyle=i%4?'#e9c979':'#fff7d6';x.beginPath();x.arc(s[0]*W,s[1]*H,s[2],0,6.3);x.fill()}if(!still)requestAnimationFrame(draw)}
+  requestAnimationFrame(draw)})();
+})();
+</script>
+</body>
+</html>
