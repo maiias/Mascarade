@@ -176,7 +176,7 @@ function save(coll,id,obj){obj.maj=new Date().toISOString();
   [].forEach.call(d.querySelectorAll('.panel'),function(p){p.hidden=p.id!=='p-'+b.dataset.t});scrollTo(0,0)})});
 
 /* invités */
-function msg(f){return 'Assalamou Alaikoum,\n\n'+f[1]+', vous êtes invités aux Mille et Une Nuits, un dîner oriental en l’honneur d’Aqeel & Shaistah, le mercredi 6 janvier 2027.\n\nVotre invitation personnelle :\n'+BASE+f[0]+'\n\nMushiirah & Abdoullah'}
+function msg(f){if(f[0]==='aqeel')return 'Assalamou Alaikoum Aqeel & Shaistah,\n\nUne soirée se prépare en votre honneur : Les Mille et Une Nuits, le mercredi 6 janvier 2027.\n\nVotre invitation :\n'+BASE+f[0]+'\n\nMushiirah & Abdoullah';return 'Assalamou Alaikoum,\n\n'+f[1]+', vous êtes invités aux Mille et Une Nuits, un dîner oriental en l’honneur d’Aqeel & Shaistah, le mercredi 6 janvier 2027.\n\nVotre invitation personnelle :\n'+BASE+f[0]+'\n\nMushiirah & Abdoullah'}
 function setS(k,st,nb){S[k].status=st;if(nb!=null)S[k].nb=nb;paintS(k);totals();save('suivi',k,{status:S[k].status,nb:S[k].nb})}
 function paintS(k){var r=rows[k],s=S[k];r.row.dataset.s=s.status;r.pill.textContent=s.status==='confirmee'?'Confirmée · '+s.nb+' pers.':LAB[s.status];r.nb.textContent=s.nb}
 FAM.forEach(function(f){var k=f[0],row=el('article','card row'),top=el('div','top'),left=el('div'),pill=el('span','pill');
